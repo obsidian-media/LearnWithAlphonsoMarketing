@@ -63,7 +63,13 @@ const BANNED: { label: string; re: RegExp; except?: string[] }[] = [
   },
   {
     label: "a web sign-up link without attribution (use START_LEARNING_URL)",
-    re: /learn\.alphonsoecosystem\.app\/auth(?!\?utm_source=site)/,
+    re: /learnwithalphonso\.com\/(welcome|auth)(?!\?utm_source=site)/,
+  },
+  // Domains moved 2026-12-02: the app is learnwithalphonso.com, this site get.learnwithalphonso.com.
+  { label: "an old alphonsoecosystem.app domain", re: /alphonsoecosystem\.app/ },
+  {
+    label: "an exact lesson total (the site says 1,800+, from LESSONS_TOTAL)",
+    re: /1,?(767|830)/,
   },
   // Competitor facts are unsourced and go stale: no prices, language counts or tier gating.
   {

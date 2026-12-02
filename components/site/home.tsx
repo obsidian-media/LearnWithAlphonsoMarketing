@@ -390,6 +390,7 @@ export function HectorBand() {
             Hector is the only paid part. Everything else stays free.
           </p>
           {PRO.status && <span className="soon">{PRO.status}</span>}
+          {PRO.availability && <span className="soon">{PRO.availability}</span>}
           <div className="cta-row">
             <ButtonLink href="/pricing" variant="ghost">
               How {PRO.name} works

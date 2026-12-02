@@ -111,6 +111,7 @@ export default function FeaturesPage() {
               <p className="body">
                 No script, any topic. He remembers you between calls. {PRO.name}
                 {PRO.status ? `, ${PRO.status.toLowerCase()}.` : "."}
+                {PRO.availability ? ` ${PRO.availability}` : ""}
               </p>
               <Checks
                 items={["A long conversation every day", "Your level and weak spots, carried over"]}

@@ -37,3 +37,23 @@ body {
     scroll-behavior: auto;
   }
 }
+
+/* Skip link: hidden until a keyboard user tabs to it, then jumps past the header to the page content. */
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -4rem;
+  z-index: 100;
+  border-radius: 9999px;
+  background: var(--c-ink);
+  color: var(--c-surface);
+  padding: 0.75rem 1.25rem;
+  font-weight: 700;
+  font-size: 0.875rem;
+}
+.skip-link:focus {
+  top: 1rem;
+}
+.skip-target:focus {
+  outline: none;
+}

@@ -1,8 +1,22 @@
-// Every outbound link to the app lives here so a campaign change is one edit.
+// Every outbound link and both domains live here so a domain or campaign change is one edit.
 
-/** Web app sign-up. utm_source=site tells the app which visitors came from this website. */
-export const START_LEARNING_URL =
-  "https://learn.alphonsoecosystem.app/auth?utm_source=site&utm_medium=button&utm_campaign=beta1";
+/** This marketing site. learnwithalphonso.com itself is the web app; the site lives on a subdomain. */
+export const SITE_URL = "https://get.learnwithalphonso.com";
+
+/** The web app (owner decision 2026-12-02: learnwithalphonso.com is the main domain). */
+export const APP_URL = "https://learnwithalphonso.com";
+
+/**
+ * Web app onboarding (/welcome: a few questions about you, a short try-out, then a plan), the same place the
+ * app's own home page sends people. utm_source=site tells the app which visitors came from this website;
+ * the app reads the tags on any page.
+ */
+export const START_LEARNING_URL = `${APP_URL}/welcome?utm_source=site&utm_medium=button&utm_campaign=beta1`;
+
+/** Legal pages live in the web app, so there is one copy of each. */
+export const PRIVACY_URL = `${APP_URL}/privacy`;
+export const TERMS_URL = `${APP_URL}/terms`;
+export const COOKIES_URL = `${APP_URL}/cookies`;
 
 /**
  * TestFlight public link of the "Other" group. Reddit posts use their own group

@@ -1,6 +1,8 @@
 import type { MetadataRoute } from "next";
 
-const BASE_URL = "https://discover.alphonsoecosystem.app";
+import { SITE_URL } from "@/lib/links";
+
+const BASE_URL = SITE_URL;
 const ROUTES = [
   "",
   "/features",

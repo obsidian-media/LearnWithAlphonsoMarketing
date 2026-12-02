@@ -6,22 +6,25 @@ import {
   LEVEL_RANGE,
   ROOMS_TOTAL,
   SCENARIOS_TOTAL,
+  LESSONS_TOTAL,
+  QUESTIONS_TOTAL,
+  atLeast,
   courseList,
   formatCount,
 } from "@/lib/facts";
-import { IPHONE_BETA_URL } from "@/lib/links";
+import { APP_URL, IPHONE_BETA_URL, SITE_URL } from "@/lib/links";
 import { PRO } from "@/lib/pro-copy";
 
 // A summary for AI crawlers, built from the same app facts as the pages, so it cannot drift from the app.
 export const dynamic = "force-static";
 
-const SITE = "https://discover.alphonsoecosystem.app";
+const SITE = SITE_URL;
 
 export function GET() {
   const perCourse = APP_FACTS.courses
     .map(
       (c) =>
-        `${c.label}${COURSE_NOTE[c.id] ? ` (${COURSE_NOTE[c.id]})` : ""}: ${formatCount(c.units)} units, ${formatCount(c.lessons)} lessons`,
+        `${c.label}${COURSE_NOTE[c.id] ? ` (${COURSE_NOTE[c.id]})` : ""}: ${formatCount(c.units)} units, ${atLeast(c.lessons)} lessons`,
     )
     .join("\n- ");
   const body = `# Learn With Alphonso
@@ -31,7 +34,7 @@ llama, a spaced repetition review, listening episodes and leagues. Built by Obsi
 
 ## Courses
 - ${perCourse}
-- ${formatCount(APP_FACTS.totals.lessons)} lessons and ${formatCount(APP_FACTS.totals.questions)} questions in total, levels ${LEVEL_RANGE}
+- ${LESSONS_TOTAL} lessons and ${QUESTIONS_TOTAL} questions in total, levels ${LEVEL_RANGE}
 - ${ROOMS_TOTAL} painted rooms, a room for every unit topic
 - A free adaptive placement test of up to ${formatCount(APP_FACTS.placement.maxQuestions)} questions
 
@@ -41,13 +44,13 @@ llama, a spaced repetition review, listening episodes and leagues. Built by Obsi
 - Weekly leagues from ${LEAGUE_RANGE}, teams and duels
 
 ## Platforms
-- Web app: free, works in any browser: https://learn.alphonsoecosystem.app
+- Web app: free, works in any browser: ${APP_URL}
 - iPhone: free public beta through TestFlight: ${IPHONE_BETA_URL}
 - Android: planned
 
 ## Pricing
 - Free: every course, the placement test, the review, Practice with Alphonso, listening and leagues
-- ${PRO.name}: Hector, an AI voice tutor that remembers you.${PRO.status ? ` ${PRO.status}.` : ""} Prices come from the store, inside the app.
+- ${PRO.name}: Hector, an AI voice tutor that remembers you.${PRO.status ? ` ${PRO.status}.` : ""}${PRO.availability ? ` ${PRO.availability}` : ""} Prices come from the store, inside the app.
 
 ## Links
 - Features: ${SITE}/features

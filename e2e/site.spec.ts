@@ -24,7 +24,7 @@ test("primary CTA on every page points to the live web app", async ({ page }) =>
   for (const path of PAGES) {
     await page.goto(path);
     const cta = page.getByRole("link", { name: /start learning free/i }).first();
-    await expect(cta).toHaveAttribute("href", /^https:\/\/learn\.alphonsoecosystem\.app\/auth\?utm_source=site&/);
+    await expect(cta).toHaveAttribute("href", /^https:\/\/learnwithalphonso\.com\/welcome\?utm_source=site&/);
   }
 });
 
@@ -77,6 +77,7 @@ test("llms.txt is built from the app facts", async ({ request }) => {
   expect(res.ok()).toBe(true);
   const text = await res.text();
   const { APP_FACTS } = await import("../lib/app-facts.generated");
-  expect(text).toContain(`${APP_FACTS.totals.lessons.toLocaleString("en-US")} lessons`);
+  expect(text).toContain(`${(Math.floor(APP_FACTS.totals.lessons / 100) * 100).toLocaleString("en-US")}+ lessons`);
+  expect(text).not.toContain(`${APP_FACTS.totals.lessons.toLocaleString("en-US")} lessons`);
   expect(text).toContain("https://testflight.apple.com/join/AVAgvB3y");
 });
