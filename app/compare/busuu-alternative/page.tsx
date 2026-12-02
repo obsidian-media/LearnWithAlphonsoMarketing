@@ -1,15 +1,16 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
-import { CTAButton } from "@/components/shared/CTAButton";
+import { StartLearning } from "@/components/site/Buttons";
 import { CompareTable, type CompareRow } from "@/components/shared/CompareTable";
-import { START_LEARNING_URL } from "@/lib/links";
 import { LEVEL_RANGE, SCENARIOS_TOTAL, courseList } from "@/lib/facts";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
+  path: "/compare/busuu-alternative",
   title: "A Busuu Alternative With Free AI Conversation Practice",
   description:
     "How Learn with Alphonso compares to Busuu: free AI conversation practice, spaced repetition review, and a full CEFR curriculum.",
-};
+});
 
 const ROWS: CompareRow[] = [
   [
@@ -25,12 +26,10 @@ const ROWS: CompareRow[] = [
 
 export default function BusuuAlternativePage() {
   return (
-    <main className="bg-cream px-6 py-16">
-      <div className="mx-auto max-w-3xl">
-        <h1 className="font-display text-4xl font-semibold text-ink">
-          Learn with Alphonso vs. Busuu
-        </h1>
-        <p className="mt-4 text-ink-soft">
+    <main>
+      <div className="wrap ph-head compare">
+        <h1 className="d2">Learn with Alphonso vs. Busuu</h1>
+        <p className="lede">
           Busuu&apos;s community corrections are a genuinely different approach to feedback.
           Here&apos;s how the two compare if what you want is free AI conversation practice.
         </p>
@@ -40,9 +39,7 @@ export default function BusuuAlternativePage() {
           current features and pricing.
         </p>
         <div className="mt-10">
-          <CTAButton href={START_LEARNING_URL} external trackEvent="start_learning_click">
-            Try Learn with Alphonso free
-          </CTAButton>
+          <StartLearning slot="compare-busuu" />
         </div>
         <p className="mt-10 text-sm text-ink-soft">
           Also comparing options? See how Learn with Alphonso stacks up against{" "}

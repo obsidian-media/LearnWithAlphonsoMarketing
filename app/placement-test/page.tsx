@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Image from "next/image";
 import { ButtonLink } from "@/components/site/Buttons";
 import { Icon } from "@/components/site/Icon";
@@ -9,10 +10,11 @@ import { ART, roomArt } from "@/lib/site-art";
 
 const MAX = formatCount(APP_FACTS.placement.maxQuestions);
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
+  path: "/placement-test",
   title: "Free CEFR Placement Test",
   description: `A free adaptive test of up to ${MAX} questions finds your CEFR level (${LEVEL_RANGE}) in ${courseList("or")}, so you do not have to guess which lesson to start on.`,
-};
+});
 
 /** How the page describes each placement question type the app draws from. A new type fails the build here. */
 const TYPE_COPY: Record<string, { title: string; text: string; icon: IconName }> = {

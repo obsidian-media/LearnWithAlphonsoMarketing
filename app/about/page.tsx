@@ -1,14 +1,16 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Image from "next/image";
 import { Icon } from "@/components/site/Icon";
 import type { IconName } from "@/components/shared/icon-sprite.generated";
 import { LEVEL_RANGE, SCENARIOS_TOTAL, courseList } from "@/lib/facts";
 import { ART, roomArt } from "@/lib/site-art";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
+  path: "/about",
   title: "About",
   description: "The story behind Alphonso, Hector and Learn With Alphonso.",
-};
+});
 
 const VALUES: { icon: IconName; title: string; text: string }[] = [
   {

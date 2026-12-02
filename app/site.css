@@ -215,7 +215,7 @@
   height: 64px;
   padding: 0 8px 0 10px;
   border-radius: var(--ds-radius-pill);
-  background: color-mix(in srgb, var(--c-card) 82%, transparent);
+  background: color-mix(in srgb, var(--c-card) 95%, transparent);
   backdrop-filter: blur(18px) saturate(160%);
   -webkit-backdrop-filter: blur(18px) saturate(160%);
   box-shadow:
@@ -477,6 +477,8 @@
   display: flex;
   align-items: baseline;
   gap: 12px;
+  min-height: 44px;
+  padding-block: 8px;
   text-decoration: none;
 }
 .lang strong {
@@ -761,10 +763,34 @@
   width: max-content;
   animation: slide 70s linear infinite;
 }
-.marquee:hover .track {
+.marquee:hover .track,
+.marquee:focus-within .track,
+.marquee.paused .track {
   animation-play-state: paused;
 }
-.room {
+.marquee-toggle {
+  display: flex;
+  justify-content: flex-end;
+  max-width: var(--site-max);
+  margin: -36px auto 12px;
+  padding-inline: var(--site-pad);
+}
+.marquee-toggle button {
+  min-height: 44px;
+  padding: 0 18px;
+  border-radius: var(--ds-radius-pill);
+  border: 0;
+  background: var(--c-card);
+  color: var(--c-brand);
+  font: inherit;
+  font-weight: 700;
+  font-size: 14px;
+  box-shadow: 0 0 0 2px var(--c-line) inset;
+  cursor: pointer;
+}
+/* figure.room, not .room: the hero's background is an img.room too, and this rule's margin used to push it off
+   the arch (a cream strip on the left, a flat top). */
+figure.room {
   width: 210px;
   flex: none;
   /* The approved mock-up kept the browser's figure margin here; it sets the rhythm of the marquee. */
@@ -1200,9 +1226,10 @@
   text-transform: uppercase;
 }
 .foot a {
-  display: block;
+  display: flex;
+  align-items: center;
+  min-height: 44px;
   text-decoration: none;
-  padding: 5px 0;
   font-weight: 600;
 }
 .foot a.brand {
@@ -1639,7 +1666,7 @@
   .cascade .phone {
     width: 258px;
   }
-  .room {
+  figure.room {
     width: 240px;
   }
   .bento {
@@ -1858,7 +1885,8 @@
   outline-offset: 1px;
   border-color: var(--c-choice);
 }
-.field .btn:disabled {
+.field .btn:disabled,
+.field .btn[aria-disabled="true"] {
   opacity: 0.6;
 }
 .field-error {
@@ -1886,4 +1914,121 @@
 }
 .cell.gold .cell-ico {
   color: var(--c-action-text);
+}
+
+/* ---- UX audit fixes (2026-12-02) ---- */
+
+/* Dark mode: the quiet button's ring was nearly invisible on the night card colour. */
+@media (prefers-color-scheme: dark) {
+  .btn-quiet {
+    box-shadow:
+      0 0 0 2px color-mix(in srgb, var(--c-brand) 40%, var(--c-line)) inset,
+      0 var(--edge) 0 var(--c-line);
+  }
+}
+
+/* Phones: the hero's two buttons stack at one width instead of two ragged ones. */
+@media (max-width: 479px) {
+  .hero .cta-row .btn {
+    width: 100%;
+    justify-content: space-between;
+  }
+  .hero .cta-row .btn-quiet {
+    justify-content: center;
+  }
+}
+
+/* Inline legal and comparison links get a taller tap area without changing the line. */
+.site main p a {
+  padding-block: 6px;
+}
+
+/* Nothing moves under "reduce motion", so the rooms need no Pause button there. */
+@media (prefers-reduced-motion: reduce) {
+  .marquee-toggle {
+    display: none;
+  }
+}
+
+/* Try-a-question options stay focusable after Check (aria-disabled) so their result can be read back. */
+.opt[aria-disabled="true"] {
+  cursor: default;
+}
+
+/* ---- Blog, articles and compare pages: on the site's type, gutter and cards ---- */
+.article,
+.compare {
+  max-width: calc(760px + 2 * var(--site-pad));
+}
+.article .ph-head .lede {
+  max-width: 56ch;
+}
+.article-body {
+  padding-bottom: var(--site-section);
+  color: var(--c-ink-soft);
+  font-size: 17px;
+  line-height: 1.7;
+  font-weight: 500;
+}
+.article-body > * {
+  max-width: 68ch;
+}
+.article-body p,
+.article-body ul,
+.article-body ol {
+  margin: 0 0 1.1em;
+}
+.article-body h2 {
+  font-family: var(--ds-font-display);
+  font-weight: 800;
+  font-size: var(--site-display-3);
+  line-height: 1.15;
+  letter-spacing: -0.015em;
+  font-stretch: 90%;
+  color: var(--c-brand);
+  margin: 1.8em 0 0.5em;
+  text-wrap: balance;
+}
+.article-body a,
+.compare a:not(.btn) {
+  color: var(--c-action-text);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.post-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 18px;
+}
+@media (min-width: 900px) {
+  .post-list {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+.post-card {
+  min-height: 0;
+  height: 100%;
+  text-decoration: none;
+  transition: transform var(--ds-duration-select) var(--ds-ease-out);
+}
+.post-card:hover {
+  transform: translateY(-2px);
+}
+.post-card .read {
+  margin-top: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 800;
+  color: var(--c-action-text);
+}
+.post-card .read .i {
+  width: 16px;
+  height: 16px;
+}
+.compare {
+  padding-bottom: var(--site-section);
 }

@@ -1,15 +1,16 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
-import { CTAButton } from "@/components/shared/CTAButton";
+import { StartLearning } from "@/components/site/Buttons";
 import { CompareTable, type CompareRow } from "@/components/shared/CompareTable";
-import { START_LEARNING_URL } from "@/lib/links";
 import { SCENARIOS_TOTAL, courseList } from "@/lib/facts";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
+  path: "/compare/duolingo-alternative",
   title: "A Duolingo Alternative With Real Conversation Practice",
   description:
     "How Learn with Alphonso compares to Duolingo: bite-size lessons, AI conversation practice, and spaced repetition review.",
-};
+});
 
 const ROWS: CompareRow[] = [
   ["Bite-size daily lessons", "Yes", "Check Duolingo's site"],
@@ -25,12 +26,10 @@ const ROWS: CompareRow[] = [
 
 export default function DuolingoAlternativePage() {
   return (
-    <main className="bg-cream px-6 py-16">
-      <div className="mx-auto max-w-3xl">
-        <h1 className="font-display text-4xl font-semibold text-ink">
-          Learn with Alphonso vs. Duolingo
-        </h1>
-        <p className="mt-4 text-ink-soft">
+    <main>
+      <div className="wrap ph-head compare">
+        <h1 className="d2">Learn with Alphonso vs. Duolingo</h1>
+        <p className="lede">
           Duolingo covers far more languages. If English, French, or Spanish is what you&apos;re
           after, here&apos;s how the two compare on the mechanics that actually help a language
           stick.
@@ -41,9 +40,7 @@ export default function DuolingoAlternativePage() {
           its current features and pricing.
         </p>
         <div className="mt-10">
-          <CTAButton href={START_LEARNING_URL} external trackEvent="start_learning_click">
-            Try Learn with Alphonso free
-          </CTAButton>
+          <StartLearning slot="compare-duolingo" />
         </div>
         <p className="mt-10 text-sm text-ink-soft">
           Also comparing options? See how Learn with Alphonso stacks up against{" "}

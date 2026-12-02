@@ -1,12 +1,14 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import { ArticleLayout } from "@/components/shared/ArticleLayout";
 import { APP_FACTS, LEVEL_RANGE, formatCount } from "@/lib/facts";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
+  path: "/blog/cefr-levels-explained",
   title: "CEFR levels explained: which one are you?",
   description: `What ${LEVEL_RANGE.replace(" to ", " through ")} actually mean, and how a placement test figures out yours.`,
-};
+});
 
 export default function Page() {
   return (

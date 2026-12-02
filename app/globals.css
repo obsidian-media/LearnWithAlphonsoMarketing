@@ -23,6 +23,16 @@
 
 html {
   scroll-behavior: smooth;
+  /* In-page jumps (the skip link, #anchors) land below the floating nav, not under it. */
+  scroll-padding-top: 6rem;
+  /* Native scrollbars and form controls follow the visitor's light or dark setting, like the palette does. */
+  color-scheme: light dark;
+}
+
+a,
+button,
+summary {
+  touch-action: manipulation;
 }
 
 body {
@@ -53,6 +63,8 @@ body {
 }
 .skip-link:focus {
   top: 1rem;
+  outline: 3px solid var(--c-action);
+  outline-offset: 3px;
 }
 .skip-target:focus {
   outline: none;

@@ -2,7 +2,7 @@ import { fireEvent, render, screen, within } from "@testing-library/react";
 import { describe, it, expect, vi } from "vitest";
 import Home from "./page";
 import { APP_FACTS } from "@/lib/app-facts.generated";
-import { IPHONE_BETA_URL, START_LEARNING_URL } from "@/lib/links";
+import { IPHONE_BETA_URL, startLearningUrl } from "@/lib/links";
 
 vi.mock("@vercel/analytics", () => ({ track: vi.fn() }));
 
@@ -12,8 +12,11 @@ describe("Home page", () => {
     expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(
       "Talk your way into a new language.",
     );
-    for (const a of screen.getAllByRole("link", { name: /start learning free/i }))
-      expect(a).toHaveAttribute("href", START_LEARNING_URL);
+    const signUps = screen.getAllByRole("link", { name: /start learning free/i });
+    expect(signUps.map((a) => a.getAttribute("href"))).toEqual([
+      startLearningUrl("home-hero"),
+      startLearningUrl("home-closing"),
+    ]);
     for (const a of screen.getAllByRole("link", { name: /join the iphone beta/i }))
       expect(a).toHaveAttribute("href", IPHONE_BETA_URL);
   });

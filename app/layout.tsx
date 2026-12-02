@@ -4,16 +4,16 @@ import "./globals.css";
 import { SiteHeader } from "@/components/site/SiteHeader";
 import { SiteFooter } from "@/components/site/SiteFooter";
 import { IconSprite } from "@/components/site/Icon";
-import { LESSONS_TOTAL, LEVEL_RANGE, courseList } from "@/lib/facts";
+import { HOME_DESCRIPTION, HOME_TITLE, OG_IMAGE, SITE_NAME } from "@/lib/seo";
 import { APP_URL, SITE_URL } from "@/lib/links";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: `Learn With Alphonso: Learn ${courseList()}`,
-    template: "%s | Learn With Alphonso",
+    default: HOME_TITLE,
+    template: `%s | ${SITE_NAME}`,
   },
-  description: `Learn ${courseList("or")} in a few minutes a day. ${LESSONS_TOTAL} short lessons, a free level test (${LEVEL_RANGE}) and a daily review of the words you are about to forget. Free on the web, iPhone beta open.`,
+  description: HOME_DESCRIPTION,
   icons: {
     icon: [
       { url: "/favicon.ico" },
@@ -24,24 +24,17 @@ export const metadata: Metadata = {
   },
   manifest: "/site.webmanifest",
   openGraph: {
-    title: `Learn With Alphonso: Learn ${courseList()}`,
-    description: `Learn ${courseList("or")} in a few minutes a day. ${LESSONS_TOTAL} short lessons, a free level test and a daily review. Free on the web, iPhone beta open.`,
-    siteName: "Learn With Alphonso",
-    images: [
-      {
-        url: "/og-image.png",
-        width: 1200,
-        height: 630,
-        alt: "Alphonso the llama, in a navy and gold robe and blue sunglasses, in his study",
-      },
-    ],
+    title: HOME_TITLE,
+    description: HOME_DESCRIPTION,
+    siteName: SITE_NAME,
+    images: [OG_IMAGE],
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: `Learn With Alphonso: Learn ${courseList()}`,
-    description: `Learn ${courseList("or")} in a few minutes a day. ${LESSONS_TOTAL} short lessons, a free level test and a daily review. Free on the web, iPhone beta open.`,
-    images: ["/og-image.png"],
+    title: HOME_TITLE,
+    description: HOME_DESCRIPTION,
+    images: [OG_IMAGE.url],
   },
 };
 

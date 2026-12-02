@@ -13,6 +13,15 @@ export const APP_URL = "https://learnwithalphonso.com";
  */
 export const START_LEARNING_URL = `${APP_URL}/welcome?utm_source=site&utm_medium=button&utm_campaign=beta1`;
 
+/**
+ * The sign-up link for one placement on this site. utm_content names the button (e.g. "home-hero",
+ * "pricing"), so the app can tell which button a sign-up came from. Lowercase letters, digits and hyphens.
+ */
+export function startLearningUrl(slot: string): string {
+  if (!/^[a-z0-9-]+$/.test(slot)) throw new Error(`bad utm_content slot "${slot}"`);
+  return `${START_LEARNING_URL}&utm_content=${slot}`;
+}
+
 /** Legal pages live in the web app, so there is one copy of each. */
 export const PRIVACY_URL = `${APP_URL}/privacy`;
 export const TERMS_URL = `${APP_URL}/terms`;

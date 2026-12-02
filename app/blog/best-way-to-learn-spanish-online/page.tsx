@@ -1,13 +1,15 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import { ArticleLayout } from "@/components/shared/ArticleLayout";
 import { LEVEL_RANGE, SCENARIOS_TOTAL } from "@/lib/facts";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
+  path: "/blog/best-way-to-learn-spanish-online",
   title: "The Best Way to Learn Spanish Online in 2026",
   description:
     "Why Latin American Spanish, real listening practice, and AI conversation matter more than another vocabulary list.",
-};
+});
 
 export default function Page() {
   return (
@@ -38,8 +40,8 @@ export default function Page() {
         with Alphonso&apos;s Spanish course pairs its {LEVEL_RANGE} curriculum with speaking
         questions (checked against the transcript of what you said, so a missing accent in the
         transcript doesn&apos;t count against you) and free-form translation questions that accept
-        any of several correct wordings — plus {SCENARIOS_TOTAL} AI-guided conversation scenarios for
-        open-ended practice.
+        any of several correct wordings — plus {SCENARIOS_TOTAL} AI-guided conversation scenarios
+        for open-ended practice.
       </p>
       <p>
         Not sure where to start? A free adaptive{" "}
