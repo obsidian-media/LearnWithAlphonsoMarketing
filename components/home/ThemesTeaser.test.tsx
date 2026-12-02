@@ -4,26 +4,26 @@ import { describe, it, expect } from "vitest";
 import { ThemesTeaser } from "./ThemesTeaser";
 
 describe("ThemesTeaser", () => {
-  it("names all four in-app themes as swatch buttons", () => {
+  it("offers the app's two themes and Royal's night look as buttons", () => {
     render(<ThemesTeaser />);
-    expect(screen.getByRole("button", { name: /Canopy/ })).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: /Meadow/ })).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: /Studio Ink/ })).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: /Manuscript/ })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Royal" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Royal night" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Meadow" })).toBeInTheDocument();
+    expect(screen.getAllByRole("button")).toHaveLength(3);
   });
 
-  it("switches the live preview when a different theme is selected", async () => {
+  it("switches the live preview when a different look is selected", async () => {
     const user = userEvent.setup();
     render(<ThemesTeaser />);
 
-    // Canopy is selected by default -- its name appears in both the swatch
-    // button and the preview panel.
-    expect(screen.getAllByText("Canopy")).toHaveLength(2);
+    // Royal is selected by default -- its name appears in the button and the preview panel.
+    expect(screen.getAllByText("Royal")).toHaveLength(2);
 
-    await user.click(screen.getByRole("button", { name: /Manuscript/ }));
+    await user.click(screen.getByRole("button", { name: "Meadow" }));
 
-    expect(screen.getAllByText("Manuscript")).toHaveLength(2);
-    expect(screen.getByRole("button", { name: /Meadow/ })).toHaveAttribute("aria-pressed", "false");
-    expect(screen.getByRole("button", { name: /Manuscript/ })).toHaveAttribute("aria-pressed", "true");
+    expect(screen.getAllByText("Meadow")).toHaveLength(2);
+    expect(screen.getByText("Calm greens, always light.")).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Royal" })).toHaveAttribute("aria-pressed", "false");
+    expect(screen.getByRole("button", { name: "Meadow" })).toHaveAttribute("aria-pressed", "true");
   });
 });

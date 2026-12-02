@@ -32,9 +32,10 @@ export default function Page() {
       </p>
       <h2>How the placement test picks your starting level</h2>
       <p>
-        Rather than start everyone at lesson one, a 15-question adaptive placement test finds your
-        level directly — multiple choice, listening, and written translation, the same formats the
-        course itself uses, so you&apos;re never placed by a test that measures something the
+        Rather than start everyone at lesson one, an adaptive placement test of 15 questions at
+        most finds your level directly, and stops early once your level is clear. It uses formats
+        the course itself uses: multiple choice in every course, plus listening and written
+        translation in English, so you&apos;re never placed by a test that measures something the
         course doesn&apos;t. Speaking is deliberately left out of placement: it would require
         microphone access before you&apos;ve even seen the app, and a denial would leave the
         question unanswerable.

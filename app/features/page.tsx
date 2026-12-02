@@ -32,19 +32,19 @@ const CURRICULUM = [
   },
   {
     title: "Three courses",
-    description:
-      "609 English lessons, 611 French lessons and 610 Spanish lessons, all from A1 to C1.",
+    description: "English, French and Spanish, 1,800+ short lessons in all, each course from A1 to C1.",
     icon: <BookIcon className="size-5" />,
   },
   {
-    title: "5 question formats",
+    title: "Five ways to answer",
     description:
-      "Multiple choice, fill-in-the-blank, listening comprehension, speaking practice and free-form translation, in all three courses.",
+      "Multiple choice, fill-in-the-blank, listening, speaking and free-form translation in every course, plus word-order questions in English.",
     icon: <PaletteIcon className="size-5" />,
   },
   {
     title: "Adaptive placement",
-    description: "A 15-question test starts you at the right level, not lesson one.",
+    description:
+      "A short adaptive test (15 questions at most) starts you at the right level, not lesson one.",
     icon: <TrophyIcon className="size-5" />,
   },
 ];
@@ -53,7 +53,7 @@ const PRACTICE = [
   {
     title: "AI conversation practice",
     description:
-      "12 roleplay scenarios in English, French and Spanish, by voice or text, with clarity feedback on your spoken answers and difficulty that adapts to your CEFR level. AI features run only after you allow them.",
+      "12 roleplay scenarios in English, French and Spanish, by voice or text, with difficulty that adapts to your CEFR level. Free, with a daily limit. AI features run only after you allow them.",
     icon: <MicIcon className="size-5" />,
   },
   {
@@ -74,12 +74,25 @@ const PRACTICE = [
       "See exactly what you're still working on versus what you've mastered, tracked automatically from lessons and conversations.",
     icon: <TrophyIcon className="size-5" />,
   },
+  {
+    title: "Save any word",
+    description:
+      "Save a word you don't know and get its meaning plus a practice question. Saved words come back in your review.",
+    icon: <BookIcon className="size-5" />,
+  },
+  {
+    title: "Explain it in my language",
+    description:
+      "Stuck on a mistake or a word? Ask for an explanation in the language you speak best.",
+    icon: <MicIcon className="size-5" />,
+  },
 ];
 
 const SOCIAL = [
   {
     title: "Gamification",
-    description: "XP, streaks, streak freezes and hearts. Hearts refill completely 30 minutes after you run out, and a perfect score on a lesson you haven't aced before earns one back.",
+    description:
+      "XP, streaks, streak freezes and five hearts. A lost heart comes back every 30 minutes, a perfect score on a lesson you haven't aced yet earns one back, and every seventh streak day refills them all.",
     icon: <FlameIcon className="size-5" />,
   },
   {
@@ -94,7 +107,7 @@ const SOCIAL = [
   },
   {
     title: "Themes",
-    description: "Canopy, Meadow, Studio Ink or Manuscript: pick the look that fits you.",
+    description: "Royal, with a night look that follows your device, or Meadow: your pick follows you to every device.",
     icon: <PaletteIcon className="size-5" />,
   },
 ];
@@ -102,7 +115,7 @@ const SOCIAL = [
 const DIFFERENTIATORS = [
   {
     title: "Bite-size, not marathon",
-    description: "5-minute reps designed to fit into an actual day, not a study session.",
+    description: "Lessons of a few minutes, designed to fit into an actual day, not a study session.",
   },
   {
     title: "Real conversation, not just flashcards",

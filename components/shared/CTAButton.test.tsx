@@ -14,7 +14,7 @@ describe("CTAButton", () => {
 
   it("adds target=_blank and rel for external links", () => {
     render(
-      <CTAButton href="https://learn.alphonsoecosystem.app/auth" external>
+      <CTAButton href="https://learnwithalphonso.com/welcome" external>
         Start learning free
       </CTAButton>,
     );

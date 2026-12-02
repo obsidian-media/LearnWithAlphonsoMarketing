@@ -11,7 +11,7 @@ describe("Hero", () => {
     expect(screen.getByText(/level test that finds your starting point \(A1 to C1\)/)).toBeInTheDocument();
     expect(screen.getByRole("link", { name: /start learning free/i })).toHaveAttribute(
       "href",
-      "https://learn.alphonsoecosystem.app/auth?utm_source=site&utm_medium=button&utm_campaign=beta1",
+      "https://learnwithalphonso.com/welcome?utm_source=site&utm_medium=button&utm_campaign=beta1",
     );
   });
 
@@ -19,7 +19,7 @@ describe("Hero", () => {
     render(<Hero />);
     const href = screen.getByRole("link", { name: /start learning free/i }).getAttribute("href")!;
     const url = new URL(href);
-    expect(url.origin + url.pathname).toBe("https://learn.alphonsoecosystem.app/auth");
+    expect(url.origin + url.pathname).toBe("https://learnwithalphonso.com/welcome");
     expect(url.searchParams.get("utm_source")).toBe("site");
     expect(url.searchParams.get("utm_campaign")).toBe("beta1");
   });

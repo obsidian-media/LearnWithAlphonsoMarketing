@@ -1,36 +1,44 @@
 # Learn with Alphonso
 
-A mobile-first English, French, and Spanish learning app: bite-size
-lessons, AI voice/text conversation practice, spaced repetition review,
-and gamification (streaks, leagues, teams, duels, a season ladder). Built
-by Obsidian Media.
+A mobile-first English, French, and Spanish learning app: short lessons,
+AI voice/text conversation practice, spaced repetition review, an audio
+library, and gamification (streaks, hearts, leagues, teams, duels, a
+season ladder). Built by Obsidian Media.
 
 ## Courses
 - English, French, and Spanish, each with 5 CEFR levels (A1 through C1)
-- 1,830 lessons total (609 English / 611 French / 610 Spanish), 9,201
-  questions across 5 formats: multiple choice, fill-in-the-blank, listening
-  comprehension, speaking practice, free-form translation
+- 1,800+ short lessons and 13,000+ questions. Every course uses multiple
+  choice, fill-in-the-blank, listening comprehension, speaking practice and
+  free-form translation; English also has word-order questions
+- A free adaptive placement test (15 questions at most) finds the starting
+  level; speaking is left out of it on purpose
 
 ## Practice
-- 12 AI-guided roleplay scenarios in English, French and Spanish (voice or text), adaptive to CEFR level; AI features need the learner's consent
-- Spaced repetition review queue (SM-2-style algorithm)
+- 12 AI-guided roleplay scenarios in English, French and Spanish (voice or text), adaptive to CEFR level; free with a daily limit; AI features need the learner's consent
+- Spaced repetition review queue (SM-2-style algorithm); weak spots from lessons and conversations feed it
+- Save any word, and ask for an explanation in your own language
 
 ## Listen
-- A browsable library of short audio episodes with a persistent
-  mini-player that resumes across web and iOS, transcripts included, and
-  offline downloads on iOS
+- A library of short AI-narrated (Deepgram) audio episodes with transcripts,
+  a quick quiz per episode, and a mini-player that resumes across web and
+  iOS; offline downloads on iOS
 
 ## Platforms
-- Web app: free, works in any browser, no download — https://learn.alphonsoecosystem.app
+- Web app: free, works in any browser, no download — https://learnwithalphonso.com
 - iPhone: public beta through TestFlight, free to join -- https://testflight.apple.com/join/AVAgvB3y
 - Android: planned for later
 
 ## Pricing
-- Free: full curriculum, AI conversation practice, spaced repetition,
-  gamification
+- Free: full curriculum, AI conversation practice (daily limit),
+  spaced repetition, the audio library, gamification
+- Alphonso Pro (optional, bought in the web app, priced in the learner's
+  currency at checkout): Hector, a Personal AI Tutor for voice conversation
+  practice with memory between sessions; unlimited hearts; several
+  rehearsals at once
 
 ## Links
-- Features: https://discover.alphonsoecosystem.app/features
-- Pricing: https://discover.alphonsoecosystem.app/pricing
-- Download: https://discover.alphonsoecosystem.app/download
-- About: https://discover.alphonsoecosystem.app/about
+- Features: https://get.learnwithalphonso.com/features
+- Pricing: https://get.learnwithalphonso.com/pricing
+- Download: https://get.learnwithalphonso.com/download
+- About: https://get.learnwithalphonso.com/about
+- Placement test: https://get.learnwithalphonso.com/placement-test

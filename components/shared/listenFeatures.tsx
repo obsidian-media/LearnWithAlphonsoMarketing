@@ -10,7 +10,7 @@ export const LISTEN_FEATURES: FeatureItem[] = [
   {
     title: "A real episode library",
     description:
-      "Browse short audio episodes by folder, from real recordings and Deepgram-narrated scripts, with transcripts included.",
+      "Browse short audio episodes by level, with transcripts included and a quick quiz at the end. Episodes are AI-narrated (Deepgram), and the app says so.",
     icon: <HeadphonesIcon className="size-5" />,
   },
   {

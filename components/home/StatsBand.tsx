@@ -1,13 +1,10 @@
 import { AnimatedCounter } from "../shared/AnimatedCounter";
 
-// Per-course stats (609 English / 611 French / 610 Spanish) would need a
-// new line here every time a course grows or a new one ships -- rolling up
-// to total lessons + language count scales without a rewrite.
-// Totals re-derived from the app's curriculum files on 2026-10-18 (the French
-// and Spanish courses grew since 2026-10-09). The hero says "1,800+" so a
-// small content change does not make it stale.
+// Owner decision 2026-12-02: the lesson count is "1,800+" everywhere, never an exact total, so a
+// content change in the app never makes the site wrong. Checked against the app's curriculum on
+// 2026-12-02 (still above 1,800). app/claims-guard.test.ts fails the build on an exact count.
 const STATS = [
-  { value: 1830, unit: "total lessons" },
+  { value: 1800, suffix: "+", unit: "short lessons" },
   { value: 3, unit: "languages" },
   { value: 5, unit: "CEFR levels, A1–C1" },
 ];
@@ -22,7 +19,7 @@ export function StatsBand() {
         <div className="grid gap-10 rotate-1 text-center sm:grid-cols-3">
           {STATS.map((stat) => (
             <div key={stat.unit} className="flex flex-col items-center">
-              <AnimatedCounter value={stat.value} unit={stat.unit} tone="white" />
+              <AnimatedCounter value={stat.value} suffix={stat.suffix} unit={stat.unit} tone="white" />
             </div>
           ))}
         </div>

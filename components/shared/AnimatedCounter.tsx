@@ -2,7 +2,13 @@
 
 import { motion } from "framer-motion";
 
-type AnimatedCounterProps = { value: number; unit?: string; tone?: "ink" | "white" };
+type AnimatedCounterProps = {
+  value: number;
+  /** Shown right after the number, e.g. "+" for a floor like "1,800+". */
+  suffix?: string;
+  unit?: string;
+  tone?: "ink" | "white";
+};
 
 // Previously counted up from 0 over 1.1s on scroll-into-view. Dropped that:
 // a fullPage screenshot (and, by the same logic, a real visitor scrolling at
@@ -11,7 +17,7 @@ type AnimatedCounterProps = { value: number; unit?: string; tone?: "ink" | "whit
 // real value; the y-only entrance (same safe pattern as every other
 // text-carrying element on the site -- see ContentSection) still gives it
 // some life without ever being incorrect mid-transition.
-export function AnimatedCounter({ value, unit, tone = "ink" }: AnimatedCounterProps) {
+export function AnimatedCounter({ value, suffix = "", unit, tone = "ink" }: AnimatedCounterProps) {
   return (
     <motion.span
       initial={{ y: 12 }}
@@ -20,7 +26,10 @@ export function AnimatedCounter({ value, unit, tone = "ink" }: AnimatedCounterPr
       transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
       className={`inline-flex items-baseline gap-2 font-display text-4xl font-semibold sm:text-5xl ${tone === "white" ? "text-white" : "text-ink"}`}
     >
-      <span>{value.toLocaleString()}</span>
+      <span>
+        {value.toLocaleString("en-US")}
+        {suffix}
+      </span>
       {unit && (
         <span
           className={`text-base font-sans font-semibold ${tone === "white" ? "text-white/80" : "text-ink-soft"}`}

@@ -74,14 +74,15 @@ export default function AboutPage() {
               src="/mascot/hector-portrait.png"
               alt="Hector, wearing AR goggles, in a grand library"
               name="Hector"
-              tagline="The AI tutor"
+              tagline="Personal AI Tutor"
             />
           </div>
           <p className="max-w-xl text-ink-soft">
-            Where Alphonso keeps you moving through lessons, Hector is the deep-focus tutor mode: a
-            second AI conversation partner who remembers your CEFR level and what you&apos;re
-            working on between sessions. Like every AI feature, he only runs after you allow AI in
-            the app, and you can turn it off any time.
+            Where Alphonso keeps you moving through lessons, Hector is your Personal AI Tutor: a
+            voice conversation partner who remembers your level and the spots you&apos;re still
+            working on between sessions. Hector comes with Alphonso Pro, an optional upgrade in the
+            web app. Like every AI feature, he only runs after you allow AI in the app, and you can
+            turn it off any time.
           </p>
         </div>
       </ContentSection>

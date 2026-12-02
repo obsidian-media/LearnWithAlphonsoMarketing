@@ -7,11 +7,11 @@ describe("Footer", () => {
     render(<Footer />);
     expect(screen.getByRole("link", { name: /privacy/i })).toHaveAttribute(
       "href",
-      "https://learn.alphonsoecosystem.app/privacy",
+      "https://learnwithalphonso.com/privacy",
     );
     expect(screen.getByRole("link", { name: /terms/i })).toHaveAttribute(
       "href",
-      "https://learn.alphonsoecosystem.app/terms",
+      "https://learnwithalphonso.com/terms",
     );
   });
 

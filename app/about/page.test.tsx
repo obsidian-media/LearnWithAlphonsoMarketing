@@ -15,9 +15,11 @@ describe("About page", () => {
     expect(screen.getByText("Real conversations, not flashcards")).toBeInTheDocument();
   });
 
-  it("introduces Hector as the Pro AI tutor, separately from Alphonso", () => {
+  it("introduces Hector as the Personal AI Tutor in Alphonso Pro, separately from Alphonso", () => {
     render(<AboutPage />);
     expect(screen.getByRole("heading", { name: /hector/i })).toBeInTheDocument();
     expect(screen.getByAltText(/hector/i)).toBeInTheDocument();
+    expect(screen.getByText("Personal AI Tutor")).toBeInTheDocument();
+    expect(screen.getByText(/Hector comes with Alphonso Pro/)).toBeInTheDocument();
   });
 });

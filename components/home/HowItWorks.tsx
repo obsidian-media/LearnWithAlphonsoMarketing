@@ -5,12 +5,12 @@ import { BookIcon, MicIcon, FlameIcon, TrophyIcon } from "../shared/icons";
 const STEPS = [
   {
     title: "Take the placement test",
-    description: "15 adaptive questions place you at the right CEFR level from day one.",
+    description: "Up to 15 adaptive questions place you at the right CEFR level from day one.",
     icon: <TrophyIcon className="size-5" />,
   },
   {
     title: "Learn in bite-size lessons",
-    description: "5-minute reps in English, French, or the newly-launched Spanish course, A1 through C1.",
+    description: "Short lessons of a few minutes in English, French or Spanish, A1 through C1.",
     icon: <BookIcon className="size-5" />,
   },
   {

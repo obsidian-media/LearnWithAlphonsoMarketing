@@ -1,7 +1,5 @@
 import Link from "next/link";
-import { INSTAGRAM_URL } from "@/lib/links";
-
-const APP_URL = "https://learn.alphonsoecosystem.app";
+import { COOKIES_URL, INSTAGRAM_URL, PRIVACY_URL, TERMS_URL } from "@/lib/links";
 
 export function Footer() {
   return (
@@ -53,17 +51,17 @@ export function Footer() {
             <p className="text-xs font-bold uppercase tracking-[0.15em] text-ink-soft">Legal</p>
             <ul className="mt-3 space-y-2 text-sm">
               <li>
-                <a href={`${APP_URL}/privacy`} className="text-ink hover:text-coral">
+                <a href={PRIVACY_URL} className="text-ink hover:text-coral">
                   Privacy
                 </a>
               </li>
               <li>
-                <a href={`${APP_URL}/terms`} className="text-ink hover:text-coral">
+                <a href={TERMS_URL} className="text-ink hover:text-coral">
                   Terms
                 </a>
               </li>
               <li>
-                <a href={`${APP_URL}/cookies`} className="text-ink hover:text-coral">
+                <a href={COOKIES_URL} className="text-ink hover:text-coral">
                   Cookies
                 </a>
               </li>

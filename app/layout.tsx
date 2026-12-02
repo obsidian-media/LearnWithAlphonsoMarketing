@@ -4,6 +4,7 @@ import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
+import { APP_URL, SITE_URL } from "@/lib/links";
 
 const fraunces = Fraunces({
   subsets: ["latin"],
@@ -18,7 +19,7 @@ const nunito = Nunito({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://discover.alphonsoecosystem.app"),
+  metadataBase: new URL(SITE_URL),
   title: {
     default: "Learn With Alphonso: Learn English, French and Spanish",
     template: "%s | Learn With Alphonso",
@@ -65,16 +66,18 @@ const ORGANIZATION_JSON_LD = {
   "@context": "https://schema.org",
   "@type": "Organization",
   name: "Obsidian Media",
-  url: "https://discover.alphonsoecosystem.app",
-  logo: "https://discover.alphonsoecosystem.app/icon-512.png",
+  url: SITE_URL,
+  logo: `${SITE_URL}/icon-512.png`,
 };
 
 const SOFTWARE_APPLICATION_JSON_LD = {
   "@context": "https://schema.org",
   "@type": "SoftwareApplication",
   name: "Learn with Alphonso",
+  url: APP_URL,
   applicationCategory: "EducationalApplication",
   operatingSystem: "iOS, Web",
+  // The free tier only. Alphonso Pro's price is set per country at checkout, so it is not stated here.
   offers: {
     "@type": "Offer",
     price: "0",

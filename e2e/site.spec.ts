@@ -24,7 +24,7 @@ test("primary CTA on every page points to the live web app", async ({ page }) =>
   for (const path of PAGES) {
     await page.goto(path);
     const cta = page.getByRole("link", { name: /start learning free/i }).first();
-    await expect(cta).toHaveAttribute("href", /^https:\/\/learn\.alphonsoecosystem\.app\/auth\?utm_source=site&/);
+    await expect(cta).toHaveAttribute("href", /^https:\/\/learnwithalphonso\.com\/welcome\?utm_source=site&/);
   }
 });
 

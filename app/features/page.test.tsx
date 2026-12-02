@@ -26,14 +26,13 @@ describe("Features page", () => {
     expect(screen.getByRole("heading", { name: "Season ladder", level: 3 })).toBeInTheDocument();
   });
 
-  // Numbers re-derived from the shipped app's curriculum files on 2026-10-18.
-  // Re-derive whenever the lesson content changes.
+  // Checked against the app's curriculum on 2026-12-02. The count is "1,800+" (owner decision), so it
+  // stays true as lessons are added; formats: five in every course, word order in English only.
   it("states lesson counts and formats that match the shipped curriculum", () => {
     render(<FeaturesPage />);
-    expect(
-      screen.getByText(/609 English lessons, 611 French lessons and 610 Spanish lessons/),
-    ).toBeInTheDocument();
-    expect(screen.getByText("5 question formats")).toBeInTheDocument();
+    expect(screen.getByText(/1,800\+ short lessons in all/)).toBeInTheDocument();
+    expect(screen.getByText("Five ways to answer")).toBeInTheDocument();
+    expect(screen.getByText(/plus word-order questions in English/)).toBeInTheDocument();
     expect(screen.queryByText(/every question type/i)).not.toBeInTheDocument();
     expect(screen.queryByText(/sentence reordering/i)).not.toBeInTheDocument();
     expect(screen.queryByText(/image matching/)).not.toBeInTheDocument();
@@ -41,10 +40,10 @@ describe("Features page", () => {
 
   it("describes hearts, leagues, themes and languages as they actually work", () => {
     render(<FeaturesPage />);
-    expect(screen.getByText(/refill completely 30 minutes after you run out/i)).toBeInTheDocument();
+    expect(screen.getByText(/A lost heart comes back every 30 minutes/i)).toBeInTheDocument();
     expect(screen.queryByText(/Bronze through Diamond/)).not.toBeInTheDocument();
     expect(screen.getByText(/Five league tiers/)).toBeInTheDocument();
-    expect(screen.getByText(/Canopy, Meadow, Studio Ink or Manuscript/)).toBeInTheDocument();
+    expect(screen.getByText(/Royal, with a night look that follows your device, or Meadow/)).toBeInTheDocument();
     expect(screen.getByText(/in English, French and Spanish, by voice or text/i)).toBeInTheDocument();
     expect(screen.getByText(/only after you allow them/i)).toBeInTheDocument();
   });

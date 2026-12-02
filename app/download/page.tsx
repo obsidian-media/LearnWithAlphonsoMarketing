@@ -8,7 +8,7 @@ import { LessonMockup } from "@/components/shared/LessonMockup";
 import { GamificationMockup } from "@/components/shared/GamificationMockup";
 import { WaitlistForm } from "@/components/download/WaitlistForm";
 import { WaitlistCount } from "@/components/download/WaitlistCount";
-import { IPHONE_BETA_URL, START_LEARNING_URL } from "@/lib/links";
+import { IPHONE_BETA_URL, PRIVACY_URL, START_LEARNING_URL } from "@/lib/links";
 
 export const metadata: Metadata = {
   title: "Download",
@@ -86,7 +86,7 @@ export default async function DownloadPage() {
           <p className="mt-3 text-xs text-white/60">
             We use your email only to tell you about the launch. See our{" "}
             <a
-              href="https://learn.alphonsoecosystem.app/privacy"
+              href={PRIVACY_URL}
               className="underline hover:text-white"
             >
               Privacy Policy

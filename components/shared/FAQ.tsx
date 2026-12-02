@@ -3,7 +3,11 @@ import { SectionHeading } from "./SectionHeading";
 const FAQS = [
   {
     q: "Is Learn with Alphonso free?",
-    a: "Yes. The full curriculum, AI conversation practice (12 roleplay scenarios), spaced repetition review and gamification are free.",
+    a: "Yes. The full curriculum, AI conversation practice (12 roleplay scenarios, with a daily limit), spaced repetition review, the Listen library and gamification are free.",
+  },
+  {
+    q: "What is Alphonso Pro?",
+    a: "An optional upgrade in the web app. It adds Hector, your Personal AI Tutor for voice conversation practice, who remembers your level and weak spots between sessions, plus unlimited hearts and several rehearsals at once. You see the price in your own currency before you pay.",
   },
   {
     q: "What languages can I learn?",
@@ -15,11 +19,11 @@ const FAQS = [
   },
   {
     q: "Do I need an account?",
-    a: "Yes, a free one. Sign up with your email (we send a confirmation link) or with Google, then take the level test and start your first lesson.",
+    a: "Yes, a free one. Sign up with your email or with Google (on iPhone you can also use Sign in with Apple), then take the level test and start your first lesson.",
   },
   {
     q: "Is the AI chat optional? What does it send?",
-    a: "AI features run only after you allow them, and you can turn them off any time. When on, your conversation text and written answers go to NVIDIA for replies and grading, and your voice recordings go to Deepgram for speech recognition. Lessons, review and the level test keep working with AI off. The app is rated 13+. See the Privacy Policy for the full list.",
+    a: "AI features run only after you allow them, and you can turn them off any time. When on, the text of your conversations and written answers goes to Anthropic's Claude, through OpenRouter, for replies and grading, and Deepgram turns your voice recordings into text and reads replies aloud. None of them trains models on it. Lessons, review and the level test keep working with AI off. The app is rated 13+. See the Privacy Policy for the full list.",
   },
   {
     q: "How does the spaced repetition review work?",

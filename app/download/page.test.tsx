@@ -21,7 +21,7 @@ describe("Download page", () => {
     render(await DownloadPage());
     expect(screen.getByRole("link", { name: /start learning free/i })).toHaveAttribute(
       "href",
-      "https://learn.alphonsoecosystem.app/auth?utm_source=site&utm_medium=button&utm_campaign=beta1",
+      "https://learnwithalphonso.com/welcome?utm_source=site&utm_medium=button&utm_campaign=beta1",
     );
     expect(screen.getByLabelText(/email address/i)).toBeInTheDocument();
   });
@@ -60,7 +60,7 @@ describe("Download page", () => {
     ).toBeInTheDocument();
     expect(screen.getByRole("link", { name: /privacy policy/i })).toHaveAttribute(
       "href",
-      "https://learn.alphonsoecosystem.app/privacy",
+      "https://learnwithalphonso.com/privacy",
     );
   });
 });

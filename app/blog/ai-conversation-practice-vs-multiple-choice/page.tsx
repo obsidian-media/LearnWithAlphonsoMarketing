@@ -32,10 +32,10 @@ export default function Page() {
         Learn with Alphonso&apos;s 12 AI-guided roleplay scenarios (ordering coffee, a job
         interview, a doctor visit, and others) put you in an open-ended voice or text
         conversation instead of a scripted dialogue tree. Inside lessons themselves, speaking
-        questions grade your spoken answer&apos;s speech-to-text transcript tolerantly — so
-        natural variation in phrasing doesn&apos;t count against you — and free-form translation
-        questions accept any of several correct wordings, falling back to an AI grader for a
-        valid phrasing the question didn&apos;t anticipate.
+        questions check the transcript of what you said, so contractions, accents and
+        punctuation in the transcript don&apos;t count against you, and free-form translation
+        questions accept any of several correct wordings. If you have allowed AI in the app, an
+        AI grader also checks a valid phrasing the question didn&apos;t anticipate.
       </p>
       <p>
         Curious what else is inside the curriculum? See the full{" "}

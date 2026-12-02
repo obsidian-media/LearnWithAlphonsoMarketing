@@ -35,7 +35,7 @@ export default function Page() {
         fact that you still remembered it well past when you were expected to forget it.
       </p>
       <p>
-        In practice, that means the review queue you see on the Learn tab is never busywork —
+        In practice, that means the Review queue, one tap from the Learn screen, is never busywork —
         every item in it is there because the algorithm has calculated you&apos;re at real risk of
         forgetting it right now.
       </p>
