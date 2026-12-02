@@ -74,7 +74,7 @@ export default function PricingPage() {
             <div className="mt-auto pt-8">
               <CTAButton
                 href={START_LEARNING_URL}
-                variant="secondary-inverted"
+                variant="light"
                 external
                 trackEvent="pro_interest_click"
               >

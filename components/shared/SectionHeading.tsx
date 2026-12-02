@@ -29,12 +29,12 @@ export function SectionHeading({
         </p>
       )}
       <Heading
-        className={`mt-2 font-display text-3xl font-semibold sm:text-4xl ${isRoyal ? "text-white" : "text-ink"}`}
+        className={`mt-2 text-balance font-display text-3xl font-semibold sm:text-4xl ${isRoyal ? "text-white" : "text-ink"}`}
       >
         {title}
       </Heading>
       {description && (
-        <p className={`mt-4 max-w-2xl text-base leading-relaxed ${isRoyal ? "text-white/80" : "text-ink-soft"}`}>
+        <p className={`mt-4 max-w-2xl text-pretty text-base leading-relaxed ${isRoyal ? "text-white/80" : "text-ink-soft"}`}>
           {description}
         </p>
       )}

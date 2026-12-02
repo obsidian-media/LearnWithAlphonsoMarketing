@@ -18,7 +18,7 @@ export function Hero() {
           <p className="text-xs font-bold uppercase tracking-[0.2em] text-coral-deep">
             English, French &amp; Spanish, free
           </p>
-          <h1 className="mt-3 text-balance font-display text-5xl font-semibold leading-[1.05] text-ink sm:text-6xl">
+          <h1 className="mt-3 text-balance font-display text-[2.6rem] font-semibold leading-[1.05] text-ink sm:text-6xl">
             Learn English, French or Spanish in a few minutes a day
           </h1>
           <p className="mt-5 max-w-xl text-lg leading-relaxed text-ink-soft">
@@ -41,13 +41,21 @@ export function Hero() {
           <p className="mt-3 text-sm text-ink-soft">
             Free account with email or Google. iPhone beta via TestFlight. Android coming later.
           </p>
+          {/* Quick proof before the scroll: every item is a checked fact (see claims-guard). */}
+          <ul className="mt-6 flex flex-wrap gap-2 text-xs font-semibold text-ink" aria-label="At a glance">
+            {["3 courses", "A1 to C1", "AI conversation practice", "No card needed"].map((fact) => (
+              <li key={fact} className="rounded-full border border-ink/10 bg-white/70 px-3 py-1.5">
+                {fact}
+              </li>
+            ))}
+          </ul>
         </motion.div>
 
         <motion.div
           initial={{ opacity: 0, scale: 0.92 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.7, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
-          className="relative mx-auto flex w-full max-w-sm items-center justify-center"
+          className="relative mx-auto flex w-full max-w-[16rem] items-center justify-center sm:max-w-sm"
         >
           {/* Decorative glow only (no text) -- safe to animate opacity/scale
               freely, unlike text-carrying elements elsewhere on the site. */}

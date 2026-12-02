@@ -1,9 +1,10 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Fraunces, Nunito } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
+import { MotionProvider } from "@/components/layout/MotionProvider";
 import { APP_URL, SITE_URL } from "@/lib/links";
 
 const fraunces = Fraunces({
@@ -17,6 +18,10 @@ const nunito = Nunito({
   weight: ["400", "600", "700", "800"],
   variable: "--font-nunito",
 });
+
+export const viewport: Viewport = {
+  themeColor: "#fff8f0",
+};
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -101,9 +106,16 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: jsonLdScript(SOFTWARE_APPLICATION_JSON_LD) }}
         />
-        <Header />
-        {children}
-        <Footer />
+        <a href="#main-content" className="skip-link">
+          Skip to content
+        </a>
+        <MotionProvider>
+          <Header />
+          <div id="main-content" tabIndex={-1} className="outline-none">
+            {children}
+          </div>
+          <Footer />
+        </MotionProvider>
         <Analytics />
       </body>
     </html>

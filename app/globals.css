@@ -46,3 +46,64 @@ body::before {
   mix-blend-mode: multiply;
   background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
 }
+
+/* Keyboard focus, everywhere: one visible ring for every link, button, summary and field, shown only
+   for keyboard focus (:focus-visible), never on a mouse click. */
+:where(a, button, summary, input, [tabindex]):focus-visible {
+  outline: 3px solid var(--color-royal);
+  outline-offset: 3px;
+  border-radius: 0.75rem;
+}
+
+html {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button,
+a,
+summary {
+  touch-action: manipulation;
+}
+
+/* Skip link: hidden until a keyboard user tabs to it. */
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -4rem;
+  z-index: 100;
+  border-radius: 9999px;
+  background: var(--color-ink);
+  color: var(--color-cream);
+  padding: 0.75rem 1.25rem;
+  font-weight: 700;
+  font-size: 0.875rem;
+  transition: top 150ms ease-out;
+}
+.skip-link:focus {
+  top: 1rem;
+}
+
+/* Visitors who ask for less motion get none: no smooth scroll, no CSS transitions or loops.
+   Framer Motion animations are switched off separately by <MotionConfig reducedMotion="user">. */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* FAQ accordion marker */
+.faq-item summary::-webkit-details-marker {
+  display: none;
+}
+
+/* In-page links (/features#compete, #listen, the skip link) land below the sticky header, not under it. */
+[id] {
+  scroll-margin-top: 6rem;
+}

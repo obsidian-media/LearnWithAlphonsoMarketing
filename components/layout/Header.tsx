@@ -3,6 +3,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { useState } from "react";
+import { usePathname } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
 import { CTAButton } from "../shared/CTAButton";
 import { START_LEARNING_URL } from "@/lib/links";
@@ -14,8 +15,14 @@ const NAV_LINKS = [
   { href: "/about", label: "About" },
 ];
 
+/** The nav link for the page you are on (or a page under it) is marked, for sighted and screen-reader users. */
+function isCurrent(pathname: string | null, href: string) {
+  return pathname === href || Boolean(pathname?.startsWith(`${href}/`));
+}
+
 export function Header() {
   const [open, setOpen] = useState(false);
+  const pathname = usePathname();
 
   return (
     <header className="sticky top-0 z-50 border-b border-ink/8 bg-cream/90 backdrop-blur">
@@ -30,7 +37,8 @@ export function Header() {
             <Link
               key={link.href}
               href={link.href}
-              className="text-sm font-semibold text-ink-soft hover:text-ink"
+              aria-current={isCurrent(pathname, link.href) ? "page" : undefined}
+              className="text-sm font-semibold text-ink-soft transition-colors hover:text-ink aria-[current=page]:text-ink aria-[current=page]:underline aria-[current=page]:decoration-coral aria-[current=page]:decoration-2 aria-[current=page]:underline-offset-8"
             >
               {link.label}
             </Link>
@@ -72,7 +80,8 @@ export function Header() {
                   key={link.href}
                   href={link.href}
                   onClick={() => setOpen(false)}
-                  className="text-sm font-semibold text-ink"
+                  aria-current={isCurrent(pathname, link.href) ? "page" : undefined}
+                  className="py-1 text-base font-semibold text-ink aria-[current=page]:text-coral-deep"
                 >
                   {link.label}
                 </Link>

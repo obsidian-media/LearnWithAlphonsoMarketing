@@ -7,7 +7,7 @@ import { track } from "@vercel/analytics";
 type CTAButtonProps = {
   href: string;
   children: ReactNode;
-  variant?: "primary" | "secondary" | "secondary-inverted";
+  variant?: "primary" | "secondary" | "secondary-inverted" | "light";
   external?: boolean;
   className?: string;
   /** Fires a named Vercel Analytics event on click. Omit for CTAs that
@@ -24,11 +24,13 @@ export function CTAButton({
   trackEvent,
 }: CTAButtonProps) {
   const base =
-    "inline-flex items-center justify-center rounded-full px-6 py-3 text-sm font-semibold transition-all duration-200 hover:scale-[1.03] active:scale-[0.98]";
+    "inline-flex items-center justify-center rounded-full px-6 py-3 text-sm font-semibold transition-[transform,box-shadow,background-color,opacity] duration-200 hover:scale-[1.03] active:scale-[0.98]";
   const styles =
     variant === "primary"
       ? "bg-gradient-to-r from-coral to-amber text-ink shadow-sm hover:shadow-md hover:opacity-95"
-      : variant === "secondary-inverted"
+      : variant === "light"
+        ? "bg-white text-royal shadow-sm hover:shadow-md"
+        : variant === "secondary-inverted"
         ? "border border-white/30 text-white hover:bg-white/10"
         : "border border-ink/15 text-ink hover:bg-ink/5";
 

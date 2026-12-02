@@ -54,14 +54,28 @@ export function FAQ() {
     <section className="bg-cream px-6 py-16">
       <div className="mx-auto max-w-3xl">
         <SectionHeading eyebrow="FAQ" title="Questions people actually ask" />
-        <dl className="mt-10 space-y-6">
-          {FAQS.map(({ q, a }) => (
-            <div key={q} className="rounded-3xl border border-ink/8 bg-white p-6">
-              <dt className="font-display text-lg font-semibold text-ink">{q}</dt>
-              <dd className="mt-2 text-sm text-ink-soft">{a}</dd>
-            </div>
+        {/* Native <details> accordion: works without JavaScript, keyboard and screen-reader friendly,
+            and the answers stay in the HTML (and in the FAQPage JSON-LD below) for search engines. */}
+        <div className="mt-10 space-y-3">
+          {FAQS.map(({ q, a }, index) => (
+            <details
+              key={q}
+              open={index === 0}
+              className="faq-item group rounded-3xl border border-ink/8 bg-white transition-shadow open:shadow-md"
+            >
+              <summary className="flex cursor-pointer list-none items-center justify-between gap-4 rounded-3xl p-5 font-display text-lg font-semibold text-ink sm:p-6">
+                <span>{q}</span>
+                <span
+                  aria-hidden="true"
+                  className="grid size-8 shrink-0 place-items-center rounded-full bg-cream text-coral-deep transition-transform duration-200 group-open:rotate-45"
+                >
+                  +
+                </span>
+              </summary>
+              <p className="px-5 pb-5 text-sm leading-relaxed text-ink-soft sm:px-6 sm:pb-6">{a}</p>
+            </details>
           ))}
-        </dl>
+        </div>
       </div>
       <script
         type="application/ld+json"
