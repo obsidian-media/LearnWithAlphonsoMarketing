@@ -7,6 +7,16 @@ type ArticleLayoutProps = {
   children: ReactNode;
 };
 
+const DATE = new Intl.DateTimeFormat("en-US", {
+  year: "numeric",
+  month: "long",
+  day: "numeric",
+  timeZone: "UTC",
+});
+function formatDate(iso: string) {
+  return DATE.format(new Date(`${iso}T00:00:00Z`));
+}
+
 function jsonLdScript(data: object) {
   return JSON.stringify(data).replace(/</g, "\\u003c");
 }
@@ -22,13 +32,16 @@ export function ArticleLayout({ title, description, datePublished, children }: A
   };
 
   return (
-    <main className="bg-cream px-6 py-16">
-      <article className="mx-auto max-w-2xl">
-        <h1 className="font-display text-4xl font-semibold text-ink">{title}</h1>
-        <p className="mt-3 text-sm text-ink-soft">{description}</p>
-        <div className="prose prose-neutral mt-10 max-w-none text-ink-soft [&_h2]:font-display [&_h2]:text-2xl [&_h2]:font-semibold [&_h2]:text-ink [&_p]:leading-relaxed">
-          {children}
-        </div>
+    <main>
+      <article className="wrap article">
+        <header className="ph-head">
+          <span className="over">
+            <time dateTime={datePublished}>{formatDate(datePublished)}</time>
+          </span>
+          <h1 className="d2">{title}</h1>
+          <p className="lede">{description}</p>
+        </header>
+        <div className="article-body">{children}</div>
       </article>
       <script
         type="application/ld+json"

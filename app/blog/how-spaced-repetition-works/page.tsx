@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { ArticleLayout } from "@/components/shared/ArticleLayout";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
+  path: "/blog/how-spaced-repetition-works",
   title: "How spaced repetition actually works",
   description: "The algorithm behind why review timing matters more than review frequency.",
-};
+});
 
 export default function Page() {
   return (
@@ -35,8 +37,8 @@ export default function Page() {
         still remembered it well past when you were expected to forget it.
       </p>
       <p>
-        In practice, that means the Review queue, one tap from the Learn screen, is never busywork — every
-        item in it is there because the algorithm has calculated you&apos;re at real risk of
+        In practice, that means the Review queue, one tap from the Learn screen, is never busywork —
+        every item in it is there because the algorithm has calculated you&apos;re at real risk of
         forgetting it right now.
       </p>
     </ArticleLayout>

@@ -3,7 +3,7 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { track } from "@vercel/analytics";
-import { IPHONE_BETA_URL, START_LEARNING_URL } from "@/lib/links";
+import { IPHONE_BETA_URL, startLearningUrl } from "@/lib/links";
 import { Icon } from "./Icon";
 
 type Variant = "primary" | "quiet" | "ghost";
@@ -40,10 +40,10 @@ export function ButtonLink({
   );
 }
 
-/** The site's one sign-up label, everywhere (one label per intent). */
-export function StartLearning() {
+/** The site's one sign-up label, everywhere (one label per intent). `slot` names this placement for utm_content. */
+export function StartLearning({ slot }: { slot: string }) {
   return (
-    <ButtonLink href={START_LEARNING_URL} external trackEvent="start_learning_click">
+    <ButtonLink href={startLearningUrl(slot)} external trackEvent="start_learning_click">
       Start learning free
     </ButtonLink>
   );

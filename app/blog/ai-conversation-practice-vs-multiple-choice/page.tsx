@@ -1,13 +1,15 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import { ArticleLayout } from "@/components/shared/ArticleLayout";
 import { SCENARIOS_TOTAL } from "@/lib/facts";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
+  path: "/blog/ai-conversation-practice-vs-multiple-choice",
   title: "AI Conversation Practice: Why Talking Beats Multiple Choice",
   description:
     "Recognizing the right answer in a list and producing language yourself are different skills. Here's why that gap matters.",
-};
+});
 
 export default function Page() {
   return (

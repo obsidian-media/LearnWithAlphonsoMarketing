@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Image from "next/image";
 import { Icon } from "@/components/site/Icon";
 import {
@@ -16,10 +17,11 @@ import { LAUNCH } from "@/lib/launch-state";
 import { PRO } from "@/lib/pro-copy";
 import { ART, roomArt } from "@/lib/site-art";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
+  path: "/features",
   title: "Features",
   description: `What is inside Learn With Alphonso: ${courseList()} from ${LEVEL_RANGE}, spoken practice with Alphonso, a daily review, listening and leagues. Hector is the only paid part.`,
-};
+});
 
 function Checks({ items }: { items: string[] }) {
   return (

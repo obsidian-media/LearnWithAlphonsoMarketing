@@ -1,15 +1,16 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
-import { CTAButton } from "@/components/shared/CTAButton";
+import { StartLearning } from "@/components/site/Buttons";
 import { CompareTable, type CompareRow } from "@/components/shared/CompareTable";
-import { START_LEARNING_URL } from "@/lib/links";
 import { LEVEL_RANGE, SCENARIOS_TOTAL, courseList } from "@/lib/facts";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
+  path: "/compare/babbel-alternative",
   title: "A Babbel Alternative With a Real Free Tier",
   description:
     "How Learn with Alphonso compares to Babbel: a subscription-free curriculum, AI conversation practice, and spaced repetition review.",
-};
+});
 
 const ROWS: CompareRow[] = [
   ["Free to use", "Yes, the full curriculum", "Check Babbel's site"],
@@ -25,12 +26,10 @@ const ROWS: CompareRow[] = [
 
 export default function BabbelAlternativePage() {
   return (
-    <main className="bg-cream px-6 py-16">
-      <div className="mx-auto max-w-3xl">
-        <h1 className="font-display text-4xl font-semibold text-ink">
-          Learn with Alphonso vs. Babbel
-        </h1>
-        <p className="mt-4 text-ink-soft">
+    <main>
+      <div className="wrap ph-head compare">
+        <h1 className="d2">Learn with Alphonso vs. Babbel</h1>
+        <p className="lede">
           Babbel&apos;s CEFR-aligned lessons are solid, but the curriculum sits behind a
           subscription after the first lesson of each course. Here&apos;s how the two compare if you
           want the whole thing free.
@@ -41,9 +40,7 @@ export default function BabbelAlternativePage() {
           its current features and pricing.
         </p>
         <div className="mt-10">
-          <CTAButton href={START_LEARNING_URL} external trackEvent="start_learning_click">
-            Try Learn with Alphonso free
-          </CTAButton>
+          <StartLearning slot="compare-babbel" />
         </div>
         <p className="mt-10 text-sm text-ink-soft">
           Also comparing options? See how Learn with Alphonso stacks up against{" "}

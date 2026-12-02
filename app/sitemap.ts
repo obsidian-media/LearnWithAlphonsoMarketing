@@ -21,10 +21,22 @@ const ROUTES = [
   "/compare/busuu-alternative",
 ];
 
+/**
+ * Real dates only. Posts carry their published date; other pages leave lastModified out rather than claim
+ * "changed today" on every deploy, which taught crawlers to ignore the field.
+ */
+const LAST_MODIFIED: Record<string, string> = {
+  "/blog/how-spaced-repetition-works": "2026-09-27",
+  "/blog/cefr-levels-explained": "2026-09-27",
+  "/blog/best-language-learning-apps-2026": "2026-09-27",
+  "/blog/best-way-to-learn-spanish-online": "2026-09-27",
+  "/blog/ai-conversation-practice-vs-multiple-choice": "2026-09-27",
+};
+
 export default function sitemap(): MetadataRoute.Sitemap {
   return ROUTES.map((route) => ({
     url: `${BASE_URL}${route}`,
-    lastModified: new Date(),
+    ...(LAST_MODIFIED[route] ? { lastModified: LAST_MODIFIED[route] } : {}),
     changeFrequency: "monthly",
     priority: route === "" ? 1 : 0.7,
   }));

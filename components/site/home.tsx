@@ -16,6 +16,7 @@ import { LAUNCH } from "@/lib/launch-state";
 import { PRO } from "@/lib/pro-copy";
 import { ART, MARQUEE_POSES, SCREENS, roomArt } from "@/lib/site-art";
 import { JoinIphoneBeta, StartLearning, ButtonLink } from "./Buttons";
+import { Marquee } from "./Marquee";
 import { Icon } from "./Icon";
 import { TryQuestion } from "./TryQuestion";
 
@@ -34,7 +35,7 @@ export function HomeHero() {
               with Alphonso. Free.
             </p>
             <div className="cta-row">
-              <StartLearning />
+              <StartLearning slot="home-hero" />
               <JoinIphoneBeta />
             </div>
           </div>
@@ -221,12 +222,10 @@ export function RoomsMarquee() {
           what the unit is about before a word is said.
         </p>
       </div>
-      <div className="marquee">
-        <div className="track">
-          {APP_FACTS.rooms.map((r, i) => figure(r, i, false))}
-          {APP_FACTS.rooms.map((r, i) => figure(r, i, true))}
-        </div>
-      </div>
+      <Marquee>
+        {APP_FACTS.rooms.map((r, i) => figure(r, i, false))}
+        {APP_FACTS.rooms.map((r, i) => figure(r, i, true))}
+      </Marquee>
     </section>
   );
 }
@@ -411,7 +410,7 @@ export function Closing() {
           <h2 className="d2">Your first lesson takes a few minutes.</h2>
           <p className="body">Free account with email or Google.</p>
           <div className="cta-row" style={{ justifyContent: "center" }}>
-            <StartLearning />
+            <StartLearning slot="home-closing" />
             <JoinIphoneBeta />
           </div>
         </div>

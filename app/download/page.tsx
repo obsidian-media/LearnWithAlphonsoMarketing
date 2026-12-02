@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Image from "next/image";
 import { count } from "drizzle-orm";
 import { getDb } from "@/db";
@@ -11,11 +12,12 @@ import { LAUNCH } from "@/lib/launch-state";
 import { PRIVACY_URL } from "@/lib/links";
 import { ART, SCREENS, roomArt } from "@/lib/site-art";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
+  path: "/download",
   title: "Download",
   description:
     "Start learning on the web today, or join the free iPhone beta through TestFlight. Android is planned for later.",
-};
+});
 
 // Without this, Next.js would statically prerender this page once at build time and the count would only
 // update on the next deploy. Re-checking the database every 60s keeps it current without a query per request.
@@ -80,7 +82,7 @@ export default async function DownloadPage() {
               ))}
             </ul>
             <div>
-              <StartLearning />
+              <StartLearning slot="download" />
             </div>
             {LAUNCH.lessonRoomsLive && (
               <div className="pair" aria-hidden="true">

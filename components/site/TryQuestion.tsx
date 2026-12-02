@@ -24,25 +24,41 @@ export function TryQuestion() {
         </span>
         <div>
           <span className="over">Alphonso asks</span>
-          <div className="t">{q.prompt}</div>
+          <div className="t" id="try-q-prompt">
+            {q.prompt}
+          </div>
         </div>
       </div>
-      {q.choices.map((choice, i) => {
-        const state = checked ? (i === q.answer ? " right" : i === picked ? " wrong" : "") : "";
-        return (
-          <button
-            key={choice}
-            type="button"
-            className={`opt${state}`}
-            aria-pressed={picked === i}
-            disabled={checked}
-            onClick={() => setPicked(i)}
-          >
-            <span className="k">{i + 1}</span>
-            {choice}
-          </button>
-        );
-      })}
+      <div role="group" aria-labelledby="try-q-prompt">
+        {q.choices.map((choice, i) => {
+          const state = checked ? (i === q.answer ? " right" : i === picked ? " wrong" : "") : "";
+          // After Check, the result is said in words too, not only by colour.
+          const said = checked
+            ? i === q.answer
+              ? i === picked
+                ? "your answer, correct"
+                : "correct answer"
+              : i === picked
+                ? "your answer, not correct"
+                : ""
+            : "";
+          return (
+            <button
+              key={choice}
+              type="button"
+              className={`opt${state}`}
+              aria-pressed={picked === i}
+              // aria-disabled, not disabled: the options stay reachable so their result can be read back.
+              aria-disabled={checked || undefined}
+              onClick={() => !checked && setPicked(i)}
+            >
+              <span className="k">{i + 1}</span>
+              {choice}
+              {said && <span className="sr-only">, {said}</span>}
+            </button>
+          );
+        })}
+      </div>
       <div role="status" aria-live="polite">
         {checked && (
           <div className={`verdict ${right ? "ok" : "no"}`}>

@@ -1,11 +1,16 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
+import { Icon } from "@/components/site/Icon";
 import { LEVEL_RANGE } from "@/lib/facts";
 
-export const metadata: Metadata = {
+const DESCRIPTION = "Guides on language learning, spaced repetition, and the CEFR scale.";
+
+export const metadata: Metadata = pageMetadata({
+  path: "/blog",
   title: "Blog",
-  description: "Guides on language learning, spaced repetition, and the CEFR scale.",
-};
+  description: DESCRIPTION,
+});
 
 const POSTS = [
   {
@@ -40,23 +45,26 @@ const POSTS = [
 
 export default function BlogIndexPage() {
   return (
-    <main className="bg-cream px-6 py-16">
-      <div className="mx-auto max-w-2xl">
-        <h1 className="font-display text-4xl font-semibold text-ink">Blog</h1>
-        <ul className="mt-10 space-y-8">
+    <main>
+      <section className="wrap ph-head">
+        <h1 className="d1">Blog</h1>
+        <p className="lede">{DESCRIPTION}</p>
+      </section>
+      <section className="wrap ph-body">
+        <ul className="post-list">
           {POSTS.map((post) => (
             <li key={post.slug}>
-              <Link
-                href={`/blog/${post.slug}`}
-                className="font-display text-2xl font-semibold text-ink hover:text-coral"
-              >
-                {post.title}
+              <Link href={`/blog/${post.slug}`} className="cell post-card">
+                <h2 className="d3">{post.title}</h2>
+                <p className="body">{post.description}</p>
+                <span className="read" aria-hidden="true">
+                  Read <Icon name="chevron" />
+                </span>
               </Link>
-              <p className="mt-1 text-sm text-ink-soft">{post.description}</p>
             </li>
           ))}
         </ul>
-      </div>
+      </section>
     </main>
   );
 }

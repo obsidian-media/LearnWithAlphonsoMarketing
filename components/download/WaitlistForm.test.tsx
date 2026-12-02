@@ -55,4 +55,29 @@ describe("WaitlistForm", () => {
     await screen.findByRole("status");
     expect(track).toHaveBeenCalledWith("waitlist_submit");
   });
+
+  it("rejects an invalid address without calling the server, and keeps focus on the field", async () => {
+    const user = userEvent.setup();
+    render(<WaitlistForm />);
+    const field = screen.getByLabelText(/email address/i);
+
+    await user.type(field, "notanemail");
+    await user.click(screen.getByRole("button", { name: /notify me/i }));
+
+    expect(await screen.findByRole("alert")).toHaveTextContent(/valid email address/i);
+    expect(fetch).not.toHaveBeenCalled();
+    expect(field).toHaveAttribute("aria-invalid", "true");
+    expect(field).toHaveAttribute("aria-describedby", "waitlist-email-error");
+    expect(field).toHaveFocus();
+  });
+
+  it("rejects an empty submit", async () => {
+    const user = userEvent.setup();
+    render(<WaitlistForm />);
+
+    await user.click(screen.getByRole("button", { name: /notify me/i }));
+
+    expect(await screen.findByRole("alert")).toBeInTheDocument();
+    expect(fetch).not.toHaveBeenCalled();
+  });
 });

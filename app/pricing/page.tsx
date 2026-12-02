@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Image from "next/image";
 import { StartLearning } from "@/components/site/Buttons";
 import { Icon } from "@/components/site/Icon";
@@ -6,10 +7,11 @@ import { LEVEL_RANGE, UNITS_TOTAL, courseList } from "@/lib/facts";
 import { PRO } from "@/lib/pro-copy";
 import { ART } from "@/lib/site-art";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
+  path: "/pricing",
   title: "Pricing",
   description: `Learn With Alphonso is free: ${courseList()} from ${LEVEL_RANGE}, the level test, the review, Practice with Alphonso and the leagues. Hector, the AI voice tutor, is the only paid part.`,
-};
+});
 
 function Checks({ items }: { items: string[] }) {
   return (
@@ -58,7 +60,7 @@ export default function PricingPage() {
               ]}
             />
             <div>
-              <StartLearning />
+              <StartLearning slot="pricing" />
             </div>
           </article>
           <article className="plan pro rv">

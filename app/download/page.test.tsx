@@ -1,7 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import { describe, it, expect, vi } from "vitest";
 import DownloadPage from "./page";
-import { IPHONE_BETA_URL, START_LEARNING_URL } from "@/lib/links";
+import { IPHONE_BETA_URL, startLearningUrl } from "@/lib/links";
 
 // DownloadPage is an async Server Component that reads a live waitlist count: mock the DB read (same pattern as
 // app/api/waitlist/route.test.ts) and await the component before rendering it.
@@ -21,7 +21,7 @@ describe("Download page", () => {
     expect(screen.getByRole("heading", { level: 2, name: "Web app" })).toBeInTheDocument();
     expect(screen.getByRole("link", { name: /start learning free/i })).toHaveAttribute(
       "href",
-      START_LEARNING_URL,
+      startLearningUrl("download"),
     );
   });
 

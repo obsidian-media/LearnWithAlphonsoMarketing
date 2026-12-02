@@ -1,13 +1,15 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import { ArticleLayout } from "@/components/shared/ArticleLayout";
 import { SCENARIOS_TOTAL } from "@/lib/facts";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
+  path: "/blog/best-language-learning-apps-2026",
   title: "Best Language Learning Apps in 2026: How to Actually Choose",
   description:
     "Duolingo, Babbel, Busuu, or an AI conversation app — a practical way to pick based on what actually helps a language stick.",
-};
+});
 
 export default function Page() {
   return (
