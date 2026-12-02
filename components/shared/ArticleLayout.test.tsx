@@ -5,7 +5,12 @@ import { ArticleLayout } from "./ArticleLayout";
 describe("ArticleLayout", () => {
   it("renders the title as an h1 and embeds Article JSON-LD", () => {
     const { container } = render(
-      <ArticleLayout title="Test Title" description="Test description" datePublished="2026-09-27">
+      <ArticleLayout
+        slug="cefr-levels-explained"
+        title="Test Title"
+        description="Test description"
+        datePublished="2026-09-27"
+      >
         <p>Body</p>
       </ArticleLayout>,
     );

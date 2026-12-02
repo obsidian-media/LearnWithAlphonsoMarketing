@@ -53,3 +53,9 @@ export function roomName(id: string): string {
 }
 
 export { APP_FACTS };
+
+/** Live Journeys from the app, e.g. "Moving to Québec (French)". */
+export const JOURNEYS = APP_FACTS.journeys.map((j) => ({
+  ...j,
+  language: APP_FACTS.courses.find((c) => c.id === j.course)?.label ?? j.course,
+}));

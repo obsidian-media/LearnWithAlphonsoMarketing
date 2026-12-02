@@ -11,6 +11,7 @@ export const metadata: Metadata = pageMetadata({
 export default function Page() {
   return (
     <ArticleLayout
+      slug="how-spaced-repetition-works"
       title="How spaced repetition actually works"
       description="The algorithm behind why review timing matters more than review frequency."
       datePublished="2026-09-27"

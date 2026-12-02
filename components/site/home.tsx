@@ -38,6 +38,15 @@ export function HomeHero() {
               <StartLearning slot="home-hero" />
               <JoinIphoneBeta />
             </div>
+            {/* Facts a visitor can check, not ratings or user counts we do not have. "No card" is about signing up
+                and the free plan only (the paid trial checkout takes a card), so it never sits next to the paid tier. */}
+            <ul className="proof" aria-label="At a glance">
+              <li>{LESSONS_TOTAL} lessons</li>
+              <li>{LEVEL_RANGE}</li>
+              <li>Free level test</li>
+              <li>Free to start, no card needed</li>
+              <li>Delete your account and data any time</li>
+            </ul>
           </div>
           <div className="hero-art">
             <div className="arch">

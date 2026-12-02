@@ -211,6 +211,26 @@ export const APP_FACTS = {
       "token": "summit"
     }
   ],
+  "journeys": [
+    {
+      "id": "job-interview-en",
+      "course": "en",
+      "title": "Job interview in English",
+      "review": "ai-panel"
+    },
+    {
+      "id": "quebec-move",
+      "course": "fr",
+      "title": "Moving to Québec",
+      "review": "ai-panel"
+    },
+    {
+      "id": "spain-job",
+      "course": "es",
+      "title": "New job in Spain",
+      "review": "ai-panel"
+    }
+  ],
   "placement": {
     "maxQuestions": 15,
     "questionTypes": [

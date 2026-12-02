@@ -14,6 +14,7 @@ export const metadata: Metadata = pageMetadata({
 export default function Page() {
   return (
     <ArticleLayout
+      slug="best-way-to-learn-spanish-online"
       title="The best way to learn Spanish online in 2026"
       description="Why Latin American Spanish, real listening practice, and AI conversation matter more than another vocabulary list."
       datePublished="2026-09-27"

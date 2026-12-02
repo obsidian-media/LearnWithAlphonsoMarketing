@@ -1,3 +1,4 @@
+import { PRO } from "@/lib/pro-copy";
 import { render, screen } from "@testing-library/react";
 import { describe, it, expect, vi } from "vitest";
 import FeaturesPage from "./page";
@@ -34,7 +35,9 @@ describe("Features page", () => {
 
   it("says the paid tier is sold in the web app", () => {
     render(<FeaturesPage />);
-    expect(screen.getByText(/Available now in the web app/)).toBeInTheDocument();
+    expect(
+      screen.getByText(new RegExp(PRO.availability!.replace(/[.;]/g, "\$&"))),
+    ).toBeInTheDocument();
     expect(screen.queryByText(/coming soon/i)).not.toBeInTheDocument();
   });
 });

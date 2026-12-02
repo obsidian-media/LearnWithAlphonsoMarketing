@@ -1964,7 +1964,7 @@ figure.room {
   max-width: 56ch;
 }
 .article-body {
-  padding-bottom: var(--site-section);
+  padding-bottom: 24px;
   color: var(--c-ink-soft);
   font-size: 17px;
   line-height: 1.7;
@@ -2031,4 +2031,53 @@ figure.room {
 }
 .compare {
   padding-bottom: var(--site-section);
+}
+
+/* ---- Section 2: proof strip, Journeys note, one primary action on phones ---- */
+.proof {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.proof li {
+  padding: 6px 12px;
+  border-radius: var(--ds-radius-pill);
+  background: var(--c-card);
+  box-shadow: 0 0 0 1px var(--c-line) inset;
+  color: var(--c-ink-soft);
+  font-size: 13px;
+  font-weight: 700;
+}
+.chapter .note {
+  font-size: 14px;
+}
+/* Phones: one primary button. The iPhone beta becomes a text link under it. */
+@media (max-width: 479px) {
+  .hero .cta-row .btn-quiet {
+    width: auto;
+    min-height: 44px;
+    margin-inline: auto;
+    background: none;
+    box-shadow: none;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+}
+
+/* End of an article: one sign-up card and two posts to read next. */
+.article-end {
+  min-height: 0;
+  margin-bottom: 40px;
+  max-width: 760px;
+}
+.read-next {
+  padding-bottom: var(--site-section);
+  display: grid;
+  gap: 14px;
+}
+.read-next .over {
+  margin: 0;
 }
