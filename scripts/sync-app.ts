@@ -2,7 +2,8 @@
  * Builds everything this site takes from the app, from the app's own source at ONE pinned commit
  * (design/app-source.json). Nothing the app owns is typed by hand on this site:
  *
- *   lib/app-facts.generated.ts            course, unit and lesson counts, levels, rooms, Practice content, leagues
+ *   lib/app-facts.generated.ts            course, unit and lesson counts, levels, rooms, Practice content, leagues,
+ *                                         journeys
  *   app/ds-tokens.generated.css           the app's design tokens (Royal palette, night via prefers-color-scheme)
  *                                         plus the site's larger type and spacing scale (design/site-scale.json)
  *   components/shared/icon-sprite.generated.ts   the app's icon set (design/icons/*.svg)
@@ -62,6 +63,8 @@ const { UNIT_ROOMS } = await imp("src/data/unit-rooms.ts");
 const { SCENARIOS } = await imp("src/data/scenarios.ts");
 const { CAMPAIGNS } = await imp("src/data/campaigns.ts");
 const { LEAGUE_TIER_COPY } = await imp("src/lib/league-tier-copy.ts");
+const { JOURNEYS } = await imp("src/data/journeys/journeys.ts");
+const { servedTemplates, journeyReviewKind } = await imp("src/lib/journey-templates.ts");
 const tokens = JSON.parse(read("design/tokens.json"));
 
 type U = { id: string; lessons: { questions: unknown[] }[] };
@@ -132,6 +135,17 @@ const placementRuns = (COURSES as { id: string }[]).map((c) => {
 const placementMax = Math.max(...placementRuns.map((r) => r.max));
 const placementTypes = [...new Set(placementRuns.flatMap((r) => r.types))].sort();
 
+// Journeys a learner can be offered today: the app's own filter (approved, with a recorded review), no preview accounts.
+type J = { id: string; course: string; title: string; review: unknown };
+const journeys = (COURSES as { id: string }[]).flatMap((c) =>
+  (servedTemplates(c.id as never, false, JOURNEYS) as J[]).map((t) => ({
+    id: t.id,
+    course: t.course,
+    title: t.title,
+    review: journeyReviewKind(t.review) as "native" | "ai-panel",
+  })),
+);
+
 const facts = {
   source: { repo: source.repo, sha: source.sha },
   courses,
@@ -148,6 +162,7 @@ const facts = {
     campaigns: (CAMPAIGNS as unknown[]).length,
   },
   leagues,
+  journeys,
   placement: { maxQuestions: placementMax, questionTypes: placementTypes },
   demoQuestion: {
     id: demo.q.id,

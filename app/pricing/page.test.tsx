@@ -22,7 +22,13 @@ describe("Pricing page", () => {
     const text = container.textContent ?? "";
     expect(text).not.toMatch(/[$€£]\s?\d|\d+[- ]day/);
     expect(screen.queryByRole("button")).toBeNull();
-    expect(screen.getAllByRole("link")).toHaveLength(1);
+    // Every link is a tagged sign-up link into the web app; none buys, subscribes or names a checkout.
+    for (const a of screen.getAllByRole("link")) {
+      expect(a.getAttribute("href")).toMatch(
+        /^https:\/\/learnwithalphonso\.com\/welcome\?utm_source=site/,
+      );
+      expect(a.textContent).not.toMatch(/buy|subscribe|upgrade|checkout|trial/i);
+    }
     if (!LAUNCH.proOnSale) expect(screen.getByText("Coming soon")).toBeInTheDocument();
   });
 });

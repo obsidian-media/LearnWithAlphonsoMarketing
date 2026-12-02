@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/seo";
 import Image from "next/image";
-import { StartLearning } from "@/components/site/Buttons";
+import { ButtonLink, StartLearning } from "@/components/site/Buttons";
+import { startLearningUrl } from "@/lib/links";
 import { Icon } from "@/components/site/Icon";
 import { LEVEL_RANGE, UNITS_TOTAL, courseList } from "@/lib/facts";
 import { PRO } from "@/lib/pro-copy";
@@ -91,18 +92,24 @@ export default function PricingPage() {
                 "A long conversation every day",
               ]}
             />
-            <p className="price-slot">
-              <b>{PRO.priceNote}</b>
-              {PRO.priceDetail}
-            </p>
             {PRO.status && <span className="soon">{PRO.status}</span>}
+            <p className="price-slot">
+              {PRO.availability && <b>{PRO.availability}</b>}
+              <span>{PRO.priceNote}</span> {PRO.priceDetail}
+              {PRO.availability &&
+                ` Start free, then add ${PRO.name} from the Hector tab whenever you want a tutor.`}
+            </p>
             {PRO.availability && (
-              <>
-                <p className="price-slot">
-                  <b>{PRO.availability}</b>
-                  Start free, then add {PRO.name} from the Hector tab whenever you want a tutor.
-                </p>
-              </>
+              <div>
+                <ButtonLink
+                  href={startLearningUrl("pricing-hector")}
+                  variant="ghost"
+                  external
+                  trackEvent="pricing_hector_click"
+                >
+                  Meet Hector in the web app
+                </ButtonLink>
+              </div>
             )}
           </article>
         </div>

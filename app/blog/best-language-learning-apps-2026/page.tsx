@@ -14,6 +14,7 @@ export const metadata: Metadata = pageMetadata({
 export default function Page() {
   return (
     <ArticleLayout
+      slug="best-language-learning-apps-2026"
       title="Best language learning apps in 2026: how to actually choose"
       description="Duolingo, Babbel, Busuu, or an AI conversation app — a practical way to pick based on what actually helps a language stick."
       datePublished="2026-09-27"

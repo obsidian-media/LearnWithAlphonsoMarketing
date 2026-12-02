@@ -12,6 +12,7 @@ import {
   UNITS_TOTAL,
   courseList,
   formatCount,
+  JOURNEYS,
 } from "@/lib/facts";
 import { LAUNCH } from "@/lib/launch-state";
 import { PRO } from "@/lib/pro-copy";
@@ -120,6 +121,37 @@ export default function FeaturesPage() {
               />
             </div>
           </article>
+          {JOURNEYS.length > 0 && (
+            <article className="chapter wide rv">
+              <div className="pic">
+                <Image
+                  src={roomArt("airport")}
+                  alt=""
+                  fill
+                  sizes="(min-width: 900px) 640px, 92vw"
+                />
+                <Image className="llama-s" src={ART.pose.happy} alt="" width={640} height={640} />
+              </div>
+              <div className="txt">
+                <span className="over">On the website now, coming to the apps soon</span>
+                <h2 className="d3">Journeys</h2>
+                <p className="body">
+                  A plan for a real moment in your life, practised step by step with Alphonso before
+                  the day comes. {PRO.journeyAccess}
+                </p>
+                <Checks
+                  items={JOURNEYS.map((j) =>
+                    j.title.includes(j.language) ? j.title : `${j.title} (${j.language})`,
+                  )}
+                />
+                {JOURNEYS.every((j) => j.review === "ai-panel") && (
+                  <p className="body note">
+                    Phrases and steps are checked by an AI review panel, not yet by native speakers.
+                  </p>
+                )}
+              </div>
+            </article>
+          )}
           <article className="chapter third rv">
             <div className="txt">
               <Icon name="words" className="cell-ico" />

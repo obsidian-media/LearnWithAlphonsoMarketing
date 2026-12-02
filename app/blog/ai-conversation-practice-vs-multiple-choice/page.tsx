@@ -14,6 +14,7 @@ export const metadata: Metadata = pageMetadata({
 export default function Page() {
   return (
     <ArticleLayout
+      slug="ai-conversation-practice-vs-multiple-choice"
       title="AI conversation practice: why talking beats multiple choice"
       description="Recognizing the right answer in a list and producing language yourself are different skills. Here's why that gap matters."
       datePublished="2026-09-27"

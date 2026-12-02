@@ -13,6 +13,7 @@ export const metadata: Metadata = pageMetadata({
 export default function Page() {
   return (
     <ArticleLayout
+      slug="cefr-levels-explained"
       title="CEFR levels explained: which one are you?"
       description={`What ${LEVEL_RANGE.replace(" to ", " through ")} actually mean, and how a placement test figures out yours.`}
       datePublished="2026-09-27"

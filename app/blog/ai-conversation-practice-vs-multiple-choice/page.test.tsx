@@ -15,9 +15,8 @@ describe("ai-conversation-practice-vs-multiple-choice page", () => {
       "href",
       "/features",
     );
-    expect(screen.getByRole("link", { name: /placement test/i })).toHaveAttribute(
-      "href",
-      "/placement-test",
-    );
+    expect(
+      screen.getAllByRole("link").some((a) => a.getAttribute("href") === "/placement-test"),
+    ).toBe(true);
   });
 });

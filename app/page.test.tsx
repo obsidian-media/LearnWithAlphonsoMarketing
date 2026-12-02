@@ -1,3 +1,4 @@
+import { PRO } from "@/lib/pro-copy";
 import { fireEvent, render, screen, within } from "@testing-library/react";
 import { describe, it, expect, vi } from "vitest";
 import Home from "./page";
@@ -69,7 +70,7 @@ describe("Home page", () => {
 
   it("says where the paid tier is sold, with no price", () => {
     render(<Home />);
-    expect(screen.getByText("Available now in the web app.")).toBeInTheDocument();
+    expect(screen.getByText(PRO.availability!)).toBeInTheDocument();
     expect(screen.queryByText("Coming soon")).not.toBeInTheDocument();
   });
 });
