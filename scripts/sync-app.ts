@@ -206,15 +206,18 @@ function topLevelRules(src: string): { prelude: string; text: string }[] {
   }
   return out;
 }
-const NIGHT = ':root[data-ds-mode="night"]';
+// The app's night selector, old form `:root[data-ds-mode="night"]` and, since the app made night Royal-only,
+// `:root:not([data-palette="meadow"])[data-ds-mode="night"]`. Match the night selector BEFORE the Meadow filter:
+// the new form names Meadow inside :not(), and dropping it as a Meadow rule silently removed the site's dark mode.
+const NIGHT = /^:root(?::not\(\[data-palette="meadow"\]\))?\[data-ds-mode="night"\]/;
 const kept: string[] = [];
 for (const r of topLevelRules(read("src/styles/ds-tokens.generated.css"))) {
-  if (r.prelude.includes('data-palette="meadow"')) continue;
-  if (r.prelude.startsWith(NIGHT)) {
+  if (NIGHT.test(r.prelude)) {
     const body = r.text.replace(NIGHT, ":root").replace(/\n/g, "\n  ");
     kept.push(`@media (prefers-color-scheme: dark) {\n  ${body}\n}`);
     continue;
   }
+  if (r.prelude.includes('data-palette="meadow"')) continue;
   if (r.prelude.includes("data-ds-mode")) throw new Error(`unhandled night selector: ${r.prelude}`);
   kept.push(r.text);
 }
