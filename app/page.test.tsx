@@ -64,8 +64,9 @@ describe("Home page", () => {
     expect(screen.getByText(/free public beta through Apple's TestFlight/)).toBeInTheDocument();
   });
 
-  it("shows the paid tier only as coming soon", () => {
+  it("says where the paid tier is sold, with no price", () => {
     render(<Home />);
-    expect(screen.getByText("Coming soon")).toBeInTheDocument();
+    expect(screen.getByText("Available now in the web app.")).toBeInTheDocument();
+    expect(screen.queryByText("Coming soon")).not.toBeInTheDocument();
   });
 });

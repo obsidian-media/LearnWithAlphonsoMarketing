@@ -3,8 +3,11 @@
  * shows something as live before it is. Flipping one is a one-line PR the owner approves.
  */
 export const LAUNCH = {
-  /** The paid tier can be bought (Paid Apps Agreement active, production web checkout, owner-approved copy). */
-  proOnSale: false,
+  /**
+   * The paid tier can be bought. True since 2026-12-02 (owner): it is sold in the web app's checkout.
+   * The site still never shows a price or trial length: the app prices it per country at checkout.
+   */
+  proOnSale: true,
   /** The iPhone app is on the App Store (not only the TestFlight beta). */
   iosOnAppStore: false,
   /** The Android app is on Google Play. */

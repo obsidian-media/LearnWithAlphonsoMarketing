@@ -23,21 +23,22 @@ export default function Page() {
         <em>vos</em> — teaches you the forms most Spanish speakers worldwide actually use day to
         day.
       </p>
-      <h2>The listening problem most courses skip</h2>
+      <h2>The spelling trap hiding in Spanish sounds</h2>
       <p>
-        Spanish has a handful of sound mergers that trip up learners long after they can read the
-        language fine: <em>seseo</em> (c/z and s sounding the same), the b/v merger, and{" "}
-        <em>yeísmo</em> (ll and y sounding the same). A course that only drills vocabulary in text
-        never forces you to actually distinguish these sounds by ear — which is exactly where real
-        comprehension breaks down in a live conversation.
+        Latin American Spanish merges a handful of sounds: <em>seseo</em> (c/z and s sound the
+        same), the b/v merger, and <em>yeísmo</em> (ll and y sound the same). So <em>casa</em> and{" "}
+        <em>caza</em> sound identical, and no amount of careful listening will tell them apart. The
+        real trap is writing: you hear one sound and have to pick the right letter. Learn with
+        Alphonso&apos;s Spanish course has a minimal-pairs lesson at every level that trains exactly
+        that, by asking which spelling fits the meaning.
       </p>
       <h2>Why production beats recognition</h2>
       <p>
         Multiple-choice recognition and producing a sentence yourself are different skills. Learn
         with Alphonso&apos;s Spanish course pairs its {LEVEL_RANGE} curriculum with speaking
-        questions (graded tolerantly against speech-to-text, so &quot;es doctora&quot; and
-        &quot;ella es doctora&quot; both count) and free-form translation questions that accept any
-        of several correct wordings — plus {SCENARIOS_TOTAL} AI-guided conversation scenarios for
+        questions (checked against the transcript of what you said, so a missing accent in the
+        transcript doesn&apos;t count against you) and free-form translation questions that accept
+        any of several correct wordings — plus {SCENARIOS_TOTAL} AI-guided conversation scenarios for
         open-ended practice.
       </p>
       <p>

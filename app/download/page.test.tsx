@@ -43,7 +43,7 @@ describe("Download page", () => {
     expect(screen.getByText(/3 people already waiting/i)).toBeInTheDocument();
     expect(screen.getByRole("link", { name: /privacy policy/i })).toHaveAttribute(
       "href",
-      "https://learn.alphonsoecosystem.app/privacy",
+      "https://learnwithalphonso.com/privacy",
     );
   });
 

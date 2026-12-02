@@ -32,8 +32,9 @@ describe("Features page", () => {
     expect(screen.getByText(new RegExp(LEAGUE_RANGE))).toBeInTheDocument();
   });
 
-  it("marks the paid tier as not on sale", () => {
+  it("says the paid tier is sold in the web app", () => {
     render(<FeaturesPage />);
-    expect(screen.getByText(/coming soon/i)).toBeInTheDocument();
+    expect(screen.getByText(/Available now in the web app/)).toBeInTheDocument();
+    expect(screen.queryByText(/coming soon/i)).not.toBeInTheDocument();
   });
 });

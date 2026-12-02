@@ -94,6 +94,14 @@ export default function PricingPage() {
               {PRO.priceDetail}
             </p>
             {PRO.status && <span className="soon">{PRO.status}</span>}
+            {PRO.availability && (
+              <>
+                <p className="price-slot">
+                  <b>{PRO.availability}</b>
+                  Start free, then add {PRO.name} from the Hector tab whenever you want a tutor.
+                </p>
+              </>
+            )}
           </article>
         </div>
       </section>

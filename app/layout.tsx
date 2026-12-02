@@ -5,9 +5,10 @@ import { SiteHeader } from "@/components/site/SiteHeader";
 import { SiteFooter } from "@/components/site/SiteFooter";
 import { IconSprite } from "@/components/site/Icon";
 import { LESSONS_TOTAL, LEVEL_RANGE, courseList } from "@/lib/facts";
+import { APP_URL, SITE_URL } from "@/lib/links";
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://discover.alphonsoecosystem.app"),
+  metadataBase: new URL(SITE_URL),
   title: {
     default: `Learn With Alphonso: Learn ${courseList()}`,
     template: "%s | Learn With Alphonso",
@@ -51,14 +52,15 @@ const ORGANIZATION_JSON_LD = {
   "@context": "https://schema.org",
   "@type": "Organization",
   name: "Obsidian Media",
-  url: "https://discover.alphonsoecosystem.app",
-  logo: "https://discover.alphonsoecosystem.app/icon-512.png",
+  url: SITE_URL,
+  logo: `${SITE_URL}/icon-512.png`,
 };
 
 const SOFTWARE_APPLICATION_JSON_LD = {
   "@context": "https://schema.org",
   "@type": "SoftwareApplication",
   name: "Learn with Alphonso",
+  url: APP_URL,
   applicationCategory: "EducationalApplication",
   operatingSystem: "iOS, Web",
   offers: {
@@ -85,9 +87,14 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: jsonLdScript(SOFTWARE_APPLICATION_JSON_LD) }}
         />
+        <a href="#main-content" className="skip-link">
+          Skip to content
+        </a>
         <div className="site">
           <SiteHeader />
-          {children}
+          <div id="main-content" tabIndex={-1} className="skip-target">
+            {children}
+          </div>
           <SiteFooter />
         </div>
         <Analytics />

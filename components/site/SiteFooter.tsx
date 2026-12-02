@@ -1,10 +1,10 @@
 import Link from "next/link";
 import Image from "next/image";
-import { INSTAGRAM_URL } from "@/lib/links";
+import { APP_URL, INSTAGRAM_URL } from "@/lib/links";
 import { courseList } from "@/lib/facts";
 import { ART } from "@/lib/site-art";
 
-const LEGAL = "https://learn.alphonsoecosystem.app";
+const LEGAL = APP_URL;
 
 export function SiteFooter() {
   return (

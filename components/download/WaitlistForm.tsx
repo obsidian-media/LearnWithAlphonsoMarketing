@@ -62,7 +62,7 @@ export function WaitlistForm() {
           placeholder="you@example.com"
         />
         <button type="submit" disabled={status === "loading"} className="btn btn-quiet">
-          {status === "loading" ? "Joining..." : "Notify me"}
+          {status === "loading" ? "Joining…" : "Notify me"}
         </button>
       </div>
       {status === "error" && (

@@ -8,6 +8,7 @@ import { Icon } from "@/components/site/Icon";
 import { WaitlistForm } from "@/components/download/WaitlistForm";
 import { WaitlistCount } from "@/components/download/WaitlistCount";
 import { LAUNCH } from "@/lib/launch-state";
+import { PRIVACY_URL } from "@/lib/links";
 import { ART, SCREENS, roomArt } from "@/lib/site-art";
 
 export const metadata: Metadata = {
@@ -123,7 +124,7 @@ export default async function DownloadPage() {
               <WaitlistForm />
               <p className="small-note">
                 We use your email only to tell you about the launch. See our{" "}
-                <a href="https://learn.alphonsoecosystem.app/privacy">Privacy Policy</a>.
+                <a href={PRIVACY_URL}>Privacy Policy</a>.
               </p>
               <WaitlistCount count={waitlistCount} />
             </article>
