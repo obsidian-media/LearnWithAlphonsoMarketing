@@ -26,8 +26,8 @@ export const ART = {
 
 /**
  * Real web-app screenshots (390x844 at 3x, resized to 780 wide), light and dark, from the live app at
- * commit 03280e5b on a clean screenshot account. The practice call has no dark capture yet: the app's call
- * sheet stays light in dark mode, so the light one is shown in both.
+ * commit 03280e5b on a clean screenshot account. The practice call is a matched pair retaken at commit c7a79b67,
+ * once the app's call sheet followed dark mode. Hector's call screen is from the same commit, on a paid account.
  */
 export type Screen = { alt: string; light: string; dark?: string };
 
@@ -48,8 +48,14 @@ export const SCREENS = {
     dark: "/screens/review-dark.webp",
   },
   practiceCall: {
-    alt: "Before a practice call: a job interview with Alex, a hiring manager",
+    alt: "Before a practice call in a café: Valeria, the barista, opens in Spanish",
     light: "/screens/practice-call-light.webp",
+    dark: "/screens/practice-call-dark.webp",
+  },
+  hector: {
+    alt: "A call with Hector, the AI tutor: he opens with a question and listens",
+    light: "/screens/hector-light.webp",
+    dark: "/screens/hector-dark.webp",
   },
 } as const satisfies Record<string, Screen>;
 
