@@ -1,7 +1,7 @@
 "use client";
 
 import { AnimatePresence, motion, useAnimate, useReducedMotion } from "framer-motion";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { APP_FACTS } from "@/lib/app-facts.generated";
 import { EASE_ENTER, WOBBLE_S } from "@/lib/motion";
 import { Icon } from "./Icon";
@@ -20,9 +20,12 @@ export function TryQuestion() {
   const [checked, setChecked] = useState(false);
   const [scope, animate] = useAnimate<HTMLDivElement>();
   const reduce = useReducedMotion();
+  const running = useRef<{ cancel: () => void } | null>(null);
 
   const reset = () => {
-    // Hand the options' transform back to CSS (their press effect) after the wobble or pop.
+    // Stop a wobble or pop still running, then hand the options' transform back to CSS (their press effect).
+    running.current?.cancel();
+    running.current = null;
     scope.current?.querySelectorAll<HTMLElement>(".opt").forEach((el) => (el.style.transform = ""));
     setPicked(null);
     setChecked(false);
@@ -35,9 +38,9 @@ export function TryQuestion() {
     const el = `[data-opt="${picked}"]`;
     // The same feedback as the app: a wrong answer wobbles, a right one pops.
     if (picked === q.answer) {
-      void animate(el, { scale: [1, 1.04, 1] }, { duration: 0.35, ease: EASE_ENTER });
+      running.current = animate(el, { scale: [1, 1.04, 1] }, { duration: 0.35, ease: EASE_ENTER });
     } else {
-      void animate(el, { x: [0, -9, 9, -6, 6, -2, 0] }, { duration: WOBBLE_S * 1.4 });
+      running.current = animate(el, { x: [0, -9, 9, -6, 6, -2, 0] }, { duration: WOBBLE_S * 1.4 });
     }
   };
 

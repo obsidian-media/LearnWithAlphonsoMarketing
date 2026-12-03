@@ -2233,6 +2233,9 @@ figure.room {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .read-progress {
+    display: none;
+  }
   .wave i,
   .typing i {
     animation: none !important;

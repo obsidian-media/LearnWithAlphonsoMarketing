@@ -2,9 +2,10 @@
 
 import Image from "next/image";
 import { motion, useMotionValue, useReducedMotion, useSpring, useTransform } from "framer-motion";
-import { useEffect, useRef, useState, type PointerEvent } from "react";
+import { useRef, type PointerEvent } from "react";
 import { Icon } from "@/components/site/Icon";
 import { FOLLOW_SPRING } from "@/lib/motion";
+import { useFinePointer } from "./useFinePointer";
 
 type Props = { roomSrc: string; llamaSrc: string; title: string; opener: string };
 
@@ -15,19 +16,11 @@ type Props = { roomSrc: string; llamaSrc: string; title: string; opener: string 
  */
 export function HeroArt({ roomSrc, llamaSrc, title, opener }: Props) {
   const reduce = useReducedMotion();
-  const [fine, setFine] = useState(false);
   const box = useRef<HTMLDivElement>(null);
   const px = useSpring(useMotionValue(0), FOLLOW_SPRING);
   const py = useSpring(useMotionValue(0), FOLLOW_SPRING);
 
-  useEffect(() => {
-    if (typeof window.matchMedia !== "function") return;
-    const mq = window.matchMedia("(hover: hover) and (pointer: fine)");
-    const update = () => setFine(mq.matches);
-    update();
-    mq.addEventListener("change", update);
-    return () => mq.removeEventListener("change", update);
-  }, []);
+  const fine = useFinePointer();
   const live = fine && !reduce;
 
   // Depth: the room moves least, the bubbles most, and the far layer moves the other way.
