@@ -11,6 +11,7 @@ import { WaitlistCount } from "@/components/download/WaitlistCount";
 import { LAUNCH } from "@/lib/launch-state";
 import { PRIVACY_URL } from "@/lib/links";
 import { ART, SCREENS, roomArt } from "@/lib/site-art";
+import { PhoneShot } from "@/components/site/PhoneShot";
 
 export const metadata: Metadata = pageMetadata({
   path: "/download",
@@ -87,10 +88,10 @@ export default async function DownloadPage() {
             {LAUNCH.lessonRoomsLive && (
               <div className="pair" aria-hidden="true">
                 <div className="phone pa">
-                  <Image src={SCREENS.start.src} alt="" width={520} height={1127} />
+                  <PhoneShot shot={SCREENS.levelTest} sizes="190px" decorative />
                 </div>
                 <div className="phone pb">
-                  <Image src={SCREENS.question.src} alt="" width={520} height={1127} />
+                  <PhoneShot shot={SCREENS.lesson} sizes="190px" decorative />
                 </div>
                 <Image
                   className="peek"

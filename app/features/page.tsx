@@ -16,7 +16,8 @@ import {
 } from "@/lib/facts";
 import { LAUNCH } from "@/lib/launch-state";
 import { PRO } from "@/lib/pro-copy";
-import { ART, roomArt } from "@/lib/site-art";
+import { ART, SCREENS, roomArt } from "@/lib/site-art";
+import { PhoneShot } from "@/components/site/PhoneShot";
 
 export const metadata: Metadata = pageMetadata({
   path: "/features",
@@ -66,6 +67,9 @@ export default function FeaturesPage() {
                 sizes="(min-width: 900px) 640px, 92vw"
               />
               <Image className="llama-s" src={ART.pose.talk} alt="" width={640} height={640} />
+              <div className="phone">
+                <PhoneShot shot={SCREENS.lesson} sizes="200px" />
+              </div>
             </div>
             <div className="txt">
               <h2 className="d3">Learn</h2>
@@ -92,6 +96,9 @@ export default function FeaturesPage() {
                 sizes="(min-width: 900px) 600px, 92vw"
               />
               <Image className="llama-s" src={ART.pose.happy} alt="" width={640} height={640} />
+              <div className="phone">
+                <PhoneShot shot={SCREENS.practiceCall} sizes="180px" />
+              </div>
             </div>
             <div className="txt">
               <h2 className="d3">Speak</h2>
