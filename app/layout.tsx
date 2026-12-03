@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
 import { SiteHeader } from "@/components/site/SiteHeader";
+import { MotionRoot } from "@/components/motion/MotionRoot";
 import { SiteFooter } from "@/components/site/SiteFooter";
 import { IconSprite } from "@/components/site/Icon";
 import { HOME_DESCRIPTION, HOME_TITLE, OG_IMAGE, SITE_NAME } from "@/lib/seo";
@@ -83,13 +84,15 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <a href="#main-content" className="skip-link">
           Skip to content
         </a>
-        <div className="site">
-          <SiteHeader />
-          <div id="main-content" tabIndex={-1} className="skip-target">
-            {children}
+        <MotionRoot>
+          <div className="site">
+            <SiteHeader />
+            <div id="main-content" tabIndex={-1} className="skip-target">
+              {children}
+            </div>
+            <SiteFooter />
           </div>
-          <SiteFooter />
-        </div>
+        </MotionRoot>
         <Analytics />
       </body>
     </html>

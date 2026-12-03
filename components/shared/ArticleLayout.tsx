@@ -3,6 +3,7 @@ import Link from "next/link";
 import { StartLearning } from "@/components/site/Buttons";
 import { LESSONS_TOTAL, LEVEL_RANGE, courseList } from "@/lib/facts";
 import { readNext } from "@/lib/posts";
+import { ReadingProgress } from "@/components/motion/ReadingProgress";
 
 type ArticleLayoutProps = {
   /** The post's URL segment: names the sign-up button (utm_content) and picks the posts to read next. */
@@ -45,6 +46,7 @@ export function ArticleLayout({
 
   return (
     <main>
+      <ReadingProgress />
       <article className="wrap article">
         <header className="ph-head">
           <span className="over">

@@ -19,6 +19,10 @@ import { JoinIphoneBeta, StartLearning, ButtonLink } from "./Buttons";
 import { Marquee } from "./Marquee";
 import { Icon } from "./Icon";
 import { TryQuestion } from "./TryQuestion";
+import { CountUp } from "@/components/motion/CountUp";
+import { HeroArt } from "@/components/motion/HeroArt";
+import { HectorCall } from "@/components/motion/HectorCall";
+import { Parallax } from "@/components/motion/Parallax";
 
 export function HomeHero() {
   const scene = APP_FACTS.heroScenario;
@@ -48,40 +52,12 @@ export function HomeHero() {
               <li>Delete your account and data any time</li>
             </ul>
           </div>
-          <div className="hero-art">
-            <div className="arch">
-              <Image
-                className="room"
-                src={roomArt(scene.room)}
-                alt=""
-                fill
-                sizes="(min-width: 900px) 500px, 92vw"
-                priority
-              />
-            </div>
-            <Image
-              className="llama"
-              src={ART.alphonso}
-              alt="Alphonso, a llama in a navy and gold robe and blue sunglasses"
-              width={1024}
-              height={1024}
-              sizes="(min-width: 900px) 480px, 88vw"
-              priority
-            />
-            <div className="bubble b1">
-              <span className="play" aria-hidden="true">
-                <Icon name="play" solid />
-              </span>
-              <span>
-                <span className="over">{scene.title}</span>
-                <b>{scene.opener}</b>
-              </span>
-            </div>
-            <div className="bubble b2">
-              <Icon name="mic" />
-              Your turn to speak
-            </div>
-          </div>
+          <HeroArt
+            roomSrc={roomArt(scene.room)}
+            llamaSrc={ART.alphonso}
+            title={scene.title}
+            opener={scene.opener}
+          />
         </div>
         <div className="langs">
           {APP_FACTS.courses.map((c) => (
@@ -168,32 +144,39 @@ export function LessonSection() {
             </li>
           </ul>
           <div className="numline">
-            <span className="n">{LESSONS_TOTAL}</span>
+            <CountUp className="n" value={LESSONS_TOTAL} />
             <span className="u">
               lessons in {UNITS_TOTAL} units, across {courseList()}
             </span>
           </div>
         </div>
         <div className="cascade rv">
-          <div className="phone p1">
-            <Image
-              src={SCREENS.listening.src}
-              alt={SCREENS.listening.alt}
-              width={520}
-              height={1127}
-            />
-          </div>
-          <div className="phone p2">
-            <Image
-              src={SCREENS.question.src}
-              alt={SCREENS.question.alt}
-              width={520}
-              height={1127}
-            />
-          </div>
-          <div className="phone p3">
-            <Image src={SCREENS.right.src} alt={SCREENS.right.alt} width={520} height={1127} />
-          </div>
+          {/* Depth while scrolling: the side phones drift past the middle one. */}
+          <Parallax className="layer" from={30} to={-30}>
+            <div className="phone p1">
+              <Image
+                src={SCREENS.listening.src}
+                alt={SCREENS.listening.alt}
+                width={520}
+                height={1127}
+              />
+            </div>
+          </Parallax>
+          <Parallax className="layer front" from={0} to={0}>
+            <div className="phone p2">
+              <Image
+                src={SCREENS.question.src}
+                alt={SCREENS.question.alt}
+                width={520}
+                height={1127}
+              />
+            </div>
+          </Parallax>
+          <Parallax className="layer" from={60} to={-50}>
+            <div className="phone p3">
+              <Image src={SCREENS.right.src} alt={SCREENS.right.alt} width={520} height={1127} />
+            </div>
+          </Parallax>
         </div>
       </div>
     </section>
@@ -363,22 +346,31 @@ export function HectorBand() {
             An AI voice tutor for free conversation. He keeps track of your level and your weak
             spots between calls.
           </p>
-          <div className="call" aria-label="Example call">
-            <span className="over">Example call</span>
-            <p className="msg him">
-              Last week you said{" "}
-              <span className="hl" lang="es">
-                &quot;soy cansado&quot;
-              </span>
-              . How are you feeling today?
-            </p>
-            <p className="msg me" lang="es">
-              Estoy cansado, pero feliz.
-            </p>
-            <p className="msg him">
-              <span lang="es">¡Perfecto!</span> Estar for feelings. Nailed it.
-            </p>
-          </div>
+          <HectorCall
+            lines={[
+              {
+                who: "him",
+                text: (
+                  <>
+                    Last week you said{" "}
+                    <span className="hl" lang="es">
+                      &quot;soy cansado&quot;
+                    </span>
+                    . How are you feeling today?
+                  </>
+                ),
+              },
+              { who: "me", lang: "es", text: "Estoy cansado, pero feliz." },
+              {
+                who: "him",
+                text: (
+                  <>
+                    <span lang="es">¡Perfecto!</span> Estar for feelings. Nailed it.
+                  </>
+                ),
+              },
+            ]}
+          />
           <ul className="facts">
             <li className="fact">
               <b>Any topic</b>
