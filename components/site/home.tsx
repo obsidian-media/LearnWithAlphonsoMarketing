@@ -15,6 +15,7 @@ import {
 import { LAUNCH } from "@/lib/launch-state";
 import { PRO } from "@/lib/pro-copy";
 import { ART, MARQUEE_POSES, SCREENS, roomArt } from "@/lib/site-art";
+import { PhoneShot } from "@/components/site/PhoneShot";
 import { JoinIphoneBeta, StartLearning, ButtonLink } from "./Buttons";
 import { Marquee } from "./Marquee";
 import { Icon } from "./Icon";
@@ -154,27 +155,17 @@ export function LessonSection() {
           {/* Depth while scrolling: the side phones drift past the middle one. */}
           <Parallax className="layer" from={30} to={-30}>
             <div className="phone p1">
-              <Image
-                src={SCREENS.listening.src}
-                alt={SCREENS.listening.alt}
-                width={520}
-                height={1127}
-              />
+              <PhoneShot shot={SCREENS.levelTest} sizes="238px" />
             </div>
           </Parallax>
           <Parallax className="layer front" from={0} to={0}>
             <div className="phone p2">
-              <Image
-                src={SCREENS.question.src}
-                alt={SCREENS.question.alt}
-                width={520}
-                height={1127}
-              />
+              <PhoneShot shot={SCREENS.lesson} sizes="238px" />
             </div>
           </Parallax>
           <Parallax className="layer" from={60} to={-50}>
             <div className="phone p3">
-              <Image src={SCREENS.right.src} alt={SCREENS.right.alt} width={520} height={1127} />
+              <PhoneShot shot={SCREENS.review} sizes="238px" />
             </div>
           </Parallax>
         </div>
