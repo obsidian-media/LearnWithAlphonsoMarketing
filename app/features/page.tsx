@@ -115,6 +115,9 @@ export default function FeaturesPage() {
             <div className="pic">
               <Image src={roomArt("library")} alt="" fill sizes="(min-width: 900px) 600px, 92vw" />
               <Image className="llama-s" src={ART.hector} alt="" width={1024} height={1024} />
+              <div className="phone">
+                <PhoneShot shot={SCREENS.hector} sizes="180px" />
+              </div>
             </div>
             <div className="txt">
               <h2 className="d3">Talk freely with Hector</h2>
